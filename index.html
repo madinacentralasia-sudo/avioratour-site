@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVIORATOUR</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5efe4,#10191b);--soft:light-dark(#e2ede9,#172427);--card:light-dark(#fffdf8,#162226);--ink:light-dark(#0f2a30,#ece6da);--mute:light-dark(#53625f,#aab7b4);--tq:light-dark(#0b5e69,#62c2cc);--lap:light-dark(#1d4f91,#8db3ea);--sun:light-dark(#b8862b,#e0b45a);--line:light-dark(#e4d9c5,#2a3a3d);--sh:0 1px 2px rgba(40,30,10,.06),0 12px 32px -12px rgba(40,30,10,.22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.12;margin:0}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--tq);color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:700 15.5px Manrope,sans-serif}
+.btn.o{background:transparent;color:var(--tq);box-shadow:inset 0 0 0 2px var(--tq)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* premium */
+header{background:color-mix(in srgb,var(--bg) 88%,transparent)!important;border-bottom:1px solid var(--line)!important}
+.sec{padding:84px 0}
+.sec.alt{background:var(--soft)}
+.sh h2{letter-spacing:-.3px}
+.sh h2::before{content:"";display:block;width:44px;height:3px;border-radius:3px;background:var(--sun);margin-bottom:16px}
+.grid{gap:22px!important;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))!important}
+.card{padding:0!important;gap:0!important;overflow:hidden;border:1px solid var(--line)!important;border-radius:22px!important;box-shadow:var(--sh);background:var(--card)!important}
+.card:hover{transform:translateY(-5px)!important;box-shadow:0 2px 4px rgba(40,30,10,.06),0 24px 48px -16px rgba(40,30,10,.32)!important}
+.ci{margin:0;position:relative;overflow:hidden}
+.ci img{width:100%;height:auto;display:block;transition:transform .6s}
+.card:hover .ci img{transform:scale(1.04)}
+.dch{position:absolute;left:14px;top:14px;background:rgba(255,253,248,.95);color:#0f2a30;font:700 13px Manrope;padding:6px 12px;border-radius:999px}
+.cb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:18.5px!important}
+.card .pr{border-top:1px solid var(--line)!important}
+.btn{box-shadow:0 8px 20px -10px rgba(11,94,105,.7)}
+.btn.o{box-shadow:none;background:var(--card)}
+.steps div,.cl a,.stats div{box-shadow:var(--sh);border-color:var(--line)!important;background:var(--card)!important}
+.steps b{background:var(--tq)!important;color:#fff!important}
+.con{background:linear-gradient(135deg,var(--soft),var(--bg))!important}
+footer{background:color-mix(in srgb,var(--line) 45%,var(--bg))}
+.mph{margin:-26px -26px 18px;overflow:hidden;border-radius:22px 22px 0 0}
+.mph img{width:100%;height:260px;object-fit:cover;display:block}
+.md{box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
+.sub{color:var(--ink)}
+.badge{background:var(--card)!important;box-shadow:var(--sh)}
+@media(min-width:960px){.grid{grid-template-columns:repeat(var(--c,4),minmax(0,1fr))!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:18px;height:68px}
+.logo{flex:none;display:flex;align-items:center;gap:10px;text-decoration:none;font:700 19px Unbounded,sans-serif;color:var(--ink);letter-spacing:.5px}
+.logo b{color:var(--tq)}
+nav{display:flex;gap:4px;margin-inline-start:18px}
+.lang{margin-inline-start:auto}
+nav a{white-space:nowrap;padding:10px 10px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover{background:var(--soft)}
+.lang{display:flex;background:var(--soft);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;color:var(--ink);font:700 13px Manrope;min-width:44px;height:38px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--tq);color:#fff}
+@media(max-width:760px){header .w{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:6px;row-gap:4px}nav{order:3;width:100%;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:4px}nav a{padding:8px 6px;font-size:14px;text-align:center;background:var(--soft)}}
+@media(max-width:520px){.hdr-tg{display:none}}
+</style>
+<header><div class="w">
+  <a class="logo" href="#top" aria-label="AVIORATOUR">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tq)"/><path d="M8 22c3-1 6-1 9-1s6 0 9 1v2H8z" fill="#fff"/><path d="M11 21c0-4 3-8 6-9 3 1 6 5 6 9z" fill="#fff"/><path d="M17 12V8" stroke="#fff" stroke-width="1.6"/><path d="M6 12l12-3 9-3-2 3-9 3z" fill="var(--sun)"/></svg>
+    <span>AVIORA<b>TOUR</b></span>
+  </a>
+  <nav><a href="#maqola" data-t="nArt"></a><a href="#taom" data-t="nFood"></a><a href="#transport" data-t="nTr"></a><a href="#mehmonxona" data-t="nHot"></a></nav>
+  <div class="lang" role="group" aria-label="Til / Язык / Language">
+    <button data-l="uz">UZ</button><button data-l="ru">RU</button><button data-l="en">EN</button>
+  </div>
+  <a class="btn hdr-tg" href="https://t.me/Avioratour" target="_blank" rel="noopener" data-t="book"></a>
+</div></header>
+
+<style>
+.hero{background:linear-gradient(180deg,var(--bg) 0%,var(--soft) 100%);padding:56px 0 64px;overflow:hidden}
+.ht{text-align:center;max-width:980px;margin:0 auto}
+.ey{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--tq);font-size:15px;margin-bottom:16px}
+.ey i{width:34px;height:2px;background:var(--sun)}
+.hero h1{font-size:clamp(36px,6.4vw,82px);line-height:1.02;letter-spacing:-.5px;color:var(--ink)}
+.hero h1 span{display:block}
+.hero h1 span+span{color:var(--tq)}
+.hero p{font-size:clamp(16px,1.6vw,19px);color:var(--mute);max-width:44em;margin:20px auto 28px}
+.acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.acts .btn{min-height:52px;padding:0 26px;font-size:16px}
+.stage{position:relative;margin-top:44px}
+.pano{margin:0;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(11,60,70,.35)}
+.pano img{width:100%;height:auto;display:block}
+.cap{position:absolute;left:18px;top:18px;background:rgba(255,255,255,.94);color:#13232b;font:700 14px Manrope;padding:7px 14px;border-radius:999px;display:flex;gap:8px;align-items:center}
+.cap::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;width:min(88%,980px);margin:-50px auto 0;position:relative}
+.trio figure{margin:0;background:#fff;padding:8px;border-radius:20px;box-shadow:0 18px 40px -14px rgba(11,60,70,.35);position:relative}
+.trio img{width:100%;height:auto;display:block;border-radius:14px}
+.trio figcaption{position:absolute;left:18px;bottom:18px;background:rgba(255,255,255,.94);color:#13232b;font:700 13px Manrope;padding:5px 11px;border-radius:999px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.stats b{display:block;font:700 clamp(30px,4vw,44px)/1 Unbounded,sans-serif;color:var(--tq)}
+.stats span{color:var(--mute);font-weight:600;font-size:14.5px}
+.inc{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 0;padding:0;list-style:none}
+.inc li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14.5px;display:flex;align-items:center;gap:8px}
+.inc li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sun)}
+.inc .lb{background:transparent;border:0;color:var(--mute)}.inc .lb::before{display:none}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.ht>*,.pano,.trio figure,.stats div{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.ht>*:nth-child(2){animation-delay:.08s}.ht>*:nth-child(3){animation-delay:.16s}.ht>*:nth-child(4){animation-delay:.24s}
+.pano{animation-delay:.3s}.trio figure:nth-child(1){animation-delay:.5s}.trio figure:nth-child(2){animation-delay:.6s}.trio figure:nth-child(3){animation-delay:.7s}
+.stats div:nth-child(n){animation-delay:.8s}
+@media(max-width:760px){.trio{width:100%;margin-top:14px;gap:8px}.trio figure{padding:4px;border-radius:14px}.trio img{border-radius:10px}.trio figcaption{left:9px;bottom:9px;font-size:11px;padding:3px 8px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pano{border-radius:18px}.cap{left:10px;top:10px;font-size:12px}}
+</style>
+<section class="hero" id="top"><div class="w">
+  <div class="ht">
+    <div class="ey"><i></i><span data-t="eyb"></span><i></i></div>
+    <h1><span data-t="h1a"></span><span data-t="h1b"></span></h1>
+    <p data-t="lead"></p>
+    <div class="acts"><a class="btn" href="#viloyat" data-t="see"></a><a class="btn o" href="#xorij" data-t="seeAbr"></a></div>
+  </div>
+  <div class="stage">
+    <figure class="pano"><img src="registan.jpg" width="1500" height="668" alt="Registon, Samarqand"></figure>
+    <span class="cap" data-t="capR"></span>
+    <div class="trio">
+      <figure><img src="img/buxoro.jpg" width="400" height="267" alt="Buxoro"><figcaption data-t="cBx"></figcaption></figure>
+      <figure><img src="img/xorazm.jpg" width="400" height="267" alt="Xiva"><figcaption data-t="cXv"></figcaption></figure>
+      <figure><img src="img/amirsoy.jpg" width="400" height="267" alt="Amirsoy"><figcaption data-t="cAm"></figcaption></figure>
+    </div>
+  </div>
+  <div class="stats">
+    <div><b id="stV"></b><span data-t="stV"></span></div>
+    <div><b id="stU"></b><span data-t="stU"></span></div>
+    <div><b id="stA"></b><span data-t="stA"></span></div>
+    <div><b>3</b><span data-t="stL"></span></div>
+  </div>
+  <ul class="inc"><li class="lb" data-t="incU"></li><li data-t="i1"></li><li data-t="i2"></li><li data-t="i3"></li><li data-t="i4"></li></ul>
+</div></section>
+
+<style>
+.ad{padding:72px 0;background:var(--bg)}
+.adw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:40px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.adw::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(var(--sun),var(--tq))}
+.ad .ey2{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--sun);margin:0 0 12px}
+.ad h2{font-size:clamp(26px,3.3vw,38px);line-height:1.15;margin:0 0 16px}
+.ad .adp{margin:0 0 22px;color:var(--mute);font-size:16.5px;line-height:1.7}
+.adl{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:12px}
+.adl li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px}
+.adl b{display:block;color:var(--ink)}
+.adl span{color:var(--mute);font-size:14.5px}
+.adl i{flex:none;width:34px;height:34px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-style:normal;font-weight:800;color:var(--tq);font-size:15px}
+.ad .acts2{display:flex;gap:12px;flex-wrap:wrap}
+.adg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.adg figure{margin:0;border-radius:16px;overflow:hidden;position:relative;background:var(--soft)}
+.adg img{width:100%;height:auto;display:block}
+.adg figcaption{position:absolute;left:8px;bottom:8px;background:rgba(255,253,248,.92);color:#0f2a30;font-weight:700;font-size:12.5px;padding:5px 10px;border-radius:999px}
+@media(max-width:900px){.adw{grid-template-columns:minmax(0,1fr);padding:28px 22px;gap:28px}}
+</style>
+<section class="ad" id="nega"><div class="w"><div class="adw">
+  <div>
+    <p class="ey2" data-t="adE"></p>
+    <h2 data-t="adH"></h2>
+    <p class="adp" data-t="adP"></p>
+    <ul class="adl">
+      <li><i>1</i><div><b data-t="ad1"></b><span data-t="ad1s"></span></div></li>
+      <li><i>2</i><div><b data-t="ad2"></b><span data-t="ad2s"></span></div></li>
+      <li><i>3</i><div><b data-t="ad3"></b><span data-t="ad3s"></span></div></li>
+      <li><i>4</i><div><b data-t="ad4"></b><span data-t="ad4s"></span></div></li>
+      <li><i>5</i><div><b data-t="ad5"></b><span data-t="ad5s"></span></div></li>
+    </ul>
+    <div class="acts2"><a class="btn" href="#xizmat" data-t="adB"></a><a class="btn o" href="#aloqa" data-t="adC"></a></div>
+  </div>
+  <div class="adg">
+    <figure><img src="img/samarqand.jpg" width="400" height="267" alt="Samarqand"><figcaption data-t="adF1"></figcaption></figure>
+    <figure><img src="img/buxoro.jpg" width="400" height="267" alt="Buxoro"><figcaption data-t="adF5"></figcaption></figure>
+    <figure><img src="img/xorazm.jpg" width="400" height="267" alt="Xiva"><figcaption data-t="adF2"></figcaption></figure>
+    <figure><img src="img/jizzax.jpg" width="400" height="267" alt="Zomin"><figcaption data-t="adF6"></figcaption></figure>
+    <figure><img src="img/chimyon.jpg" width="400" height="267" alt="Chimyon"><figcaption data-t="adF3"></figcaption></figure>
+    <figure><img src="img/chorvoq.jpg" width="400" height="267" alt="Chorvoq"><figcaption data-t="adF7"></figcaption></figure>
+    <figure><img src="img/amirsoy.jpg" width="400" height="267" alt="Amirsoy"><figcaption data-t="adF8"></figcaption></figure>
+    <figure><img src="img/t_osh.jpg" width="400" height="267" alt="Osh"><figcaption data-t="adF4"></figcaption></figure>
+  </div>
+</div></div></section>
+<style>
+.sec{padding:64px 0}
+.sec.alt{background:var(--soft)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.sh h2{font-size:clamp(26px,3.4vw,38px)}
+.sh p{margin:8px 0 0;color:var(--mute);max-width:42em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(11,107,120,.12)}
+.ct{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ic{width:46px;height:46px;border-radius:14px;background:var(--soft);display:grid;place-items:center;flex:none}
+.days{font-weight:700;font-size:13.5px;color:var(--tq);background:var(--soft);padding:5px 11px;border-radius:999px}
+.card h3{font-size:18px}
+.card .d{color:var(--mute);font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.card .pr{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);padding-top:12px}
+.pr .v{font-weight:700}
+.pr .v small{font-weight:600;color:var(--mute);font-size:12.5px}
+.pr .v.q{font-weight:600;color:var(--mute);font-size:14px}
+.card .btn{min-height:44px;padding:0 16px;font-size:14.5px}
+</style>
+<style>
+.sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.sgc{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column}
+.sgc .ci img{width:100%;height:auto;display:block}
+.sgb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.sgb h3{font-size:19px}
+.sgb .wh{margin:0;color:var(--mute);font-size:14.5px}
+.sgb ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:14.5px}
+.sgb li{display:flex;gap:8px;align-items:flex-start}
+.sgb li::before{content:"";flex:none;width:16px;height:16px;margin-top:3px;border-radius:50%;background:var(--tq) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E")}
+.pkl{margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
+.pkl b{display:block;font-size:12.5px;color:var(--mute);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 13px;font:600 13.5px Manrope;cursor:pointer;min-height:40px;text-align:left}
+.chip:hover{border-color:var(--tq);color:var(--tq)}
+.ag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.ac{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column}
+.ac img{width:100%;height:auto;display:block}
+.acb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.acb h3{font-size:18px}
+.acb p{margin:0;color:var(--mute);font-size:14.5px}
+.acb .btn{align-self:flex-start;margin-top:auto;min-height:44px;font-size:14.5px}
+.ov.art .box,.ov.art .mf{display:none}
+.artx p{margin:0 0 14px;font-size:16.5px;line-height:1.7}
+@media(max-width:960px){.sg,.ag{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.sg,.ag{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="xizmat"><div class="w">
+  <div class="sh"><div><h2 data-t="nSrv"></h2><p data-t="sSrv"></p></div></div>
+  <div class="sg" id="sg"></div>
+</div></section>
+<section class="sec alt" id="viloyat"><div class="w">
+  <div class="sh"><div><h2 data-t="nReg"></h2><p data-t="sReg"></p></div></div>
+  <div class="grid" data-cat="v"></div>
+</div></section>
+<section class="sec" id="kop"><div class="w">
+  <div class="sh"><div><h2 data-t="nMulti"></h2><p data-t="sMulti"></p></div></div>
+  <div class="grid" data-cat="m"></div>
+</div></section>
+<section class="sec alt" id="ziyorat"><div class="w">
+  <div class="sh"><div><h2 data-t="nZiy"></h2><p data-t="sZiy"></p></div></div>
+  <div class="grid" data-cat="z"></div>
+</div></section>
+<section class="sec" id="dam"><div class="w">
+  <div class="sh"><div><h2 data-t="nRes"></h2><p data-t="sRes"></p></div></div>
+  <div class="grid" data-cat="r"></div>
+</div></section>
+
+<style>
+.sub{display:flex;align-items:center;gap:12px;margin:34px 0 16px;font:700 20px Unbounded,sans-serif}
+.sub:first-of-type{margin-top:0}
+.sub span{font:600 14px Manrope;color:var(--mute)}
+.badge{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--soft)}
+</style>
+<section class="sec alt" id="xorij"><div class="w">
+  <div class="sh"><div><h2 data-t="nAbr"></h2><p data-t="sAbr"></p></div></div>
+  <div class="sub"><span class="badge"><svg width="26" height="26" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="7" fill="var(--sun)"/><path d="M17 3v5M17 26v5M3 17h5M26 17h5M7 7l3.5 3.5M23.5 23.5L27 27M7 27l3.5-3.5M23.5 10.5L27 7" stroke="var(--sun)" stroke-width="2.4" stroke-linecap="round"/></svg></span><div><div data-t="wT"></div><span data-t="wS"></span></div></div>
+  <div class="grid" data-cat="w"></div>
+  <div class="sub"><span class="badge"><svg width="26" height="26" viewBox="0 0 34 34" aria-hidden="true"><path d="M3 28l10-16 6 8 4-5 8 13z" fill="var(--tq)"/><path d="M13 12l3 5-3-1-3 1z" fill="#fff"/></svg></span><div><div data-t="sT"></div><span data-t="sS"></span></div></div>
+  <div class="grid" data-cat="s"></div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.steps b{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--sun);color:#1b1300;font:700 17px Unbounded;margin-bottom:12px}
+.steps h3{font-size:17px;margin-bottom:6px}
+.steps p{margin:0;color:var(--mute)}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="maqola"><div class="w">
+  <div class="sh"><div><h2 data-t="nArt"></h2><p data-t="sArtx"></p></div></div>
+  <div class="ag" id="ag"></div>
+</div></section>
+<style>
+.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--sh)}
+.fc img{width:100%;height:auto;display:block}
+.fc div{padding:16px 20px 20px}
+.fc h3{font-size:18px;margin-bottom:6px}
+.fc p{margin:0;color:var(--mute);font-size:14.5px}
+@media(max-width:960px){.fg,.tg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.fg,.tg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec alt" id="taom"><div class="w">
+  <div class="sh"><div><h2 data-t="nFood"></h2><p data-t="sFood"></p></div></div>
+  <div class="fg" id="fg"></div>
+</div></section>
+<section class="sec" id="transport"><div class="w">
+  <div class="sh"><div><h2 data-t="nTr"></h2><p data-t="sTr"></p></div></div>
+  <div class="tg" id="tg"></div>
+</div></section>
+<section class="sec alt" id="mehmonxona"><div class="w">
+  <div class="sh"><div><h2 data-t="nHot"></h2><p data-t="sHot"></p></div></div>
+  <div class="hg" id="hg"></div>
+  <p class="hnote" data-t="hotN"></p>
+  <h3 class="hsub" data-t="hotM"></h3>
+  <div class="hg" id="hm"></div>
+</div></section>
+<style>
+.hg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.hc,.hm{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column}
+.hc img,.hm img{width:100%;height:auto;display:block}
+.hcb{padding:20px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.hcb h3{font-size:20px}
+.hcb p{margin:0;color:var(--mute);font-size:15px}
+.hcb ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.hcb li a{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:14.5px;background:var(--bg)}
+.hcb li a:hover{outline:1px solid var(--tq)}
+.hn{font-weight:600}
+.hs{color:var(--sun);font-size:12px;letter-spacing:1px}
+.hr{background:var(--tq);color:#fff;font-weight:700;font-size:13px;border-radius:8px 8px 8px 0;padding:3px 7px}
+.hcb .btn{align-self:flex-start;margin-top:auto;min-height:44px;font-size:14.5px}
+.hnote{margin:14px 0 34px;color:var(--mute);font-size:13.5px}
+.hsub{font-size:22px;margin:0 0 16px}
+@media(max-width:1000px){.hg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec"><div class="w">
+  <div class="sh"><h2 data-t="howT"></h2></div>
+  <div class="steps">
+    <div><b>1</b><h3 data-t="s1t"></h3><p data-t="s1p"></p></div>
+    <div><b>2</b><h3 data-t="s2t"></h3><p data-t="s2p"></p></div>
+    <div><b>3</b><h3 data-t="s3t"></h3><p data-t="s3p"></p></div>
+  </div>
+</div></section>
+
+<style>
+.con{background:var(--soft)}
+.con .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.con h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:12px}
+.con p{color:var(--mute);margin:0 0 20px}
+.cl{display:grid;gap:12px}
+.cl a{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none}
+.cl small{display:block;color:var(--mute);font-size:13px}
+.cl strong{font-size:18px}
+@media(max-width:760px){.con .w{grid-template-columns:minmax(0,1fr)}}
+footer{padding:26px 0;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<section class="sec con" id="aloqa"><div class="w">
+  <div><h2 data-t="nCon"></h2><p data-t="conP"></p><a class="btn" href="https://t.me/Avioratour" target="_blank" rel="noopener" data-t="book"></a></div>
+  <div class="cl">
+    <a href="tel:+998998080701"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--tq)"/><path d="M14 11l4 0 2 6-3 2a12 12 0 0 0 5 5l2-3 6 2v4c0 1-1 2-2 2-10 0-17-7-17-16 0-1 1-2 3-2z" fill="#fff"/></svg><span><small data-t="phone"></small><strong>+998 99 808 07 01</strong></span></a>
+    <a href="https://t.me/Avioratour" target="_blank" rel="noopener"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#2aa3dd"/><path d="M10 19l19-8-3 18-6-4-3 3 0-5 8-7-10 6z" fill="#fff"/></svg><span><small>Telegram</small><strong>@Avioratour</strong></span></a>
+  </div>
+</div></section>
+<footer><div class="w"><span>© AVIORATOUR</span><span data-t="foot"></span><small data-t="cred" style="flex-basis:100%;font-size:12px"></small></div></footer>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(8,22,27,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.ov.on{display:flex}
+.md{background:var(--bg);color:var(--ink);border-radius:22px;max-width:720px;width:100%;max-height:92vh;overflow:auto;padding:26px}
+.mh{display:flex;justify-content:space-between;gap:14px;align-items:start}
+.mh h3{font-size:clamp(21px,3vw,27px)}
+.x{border:0;background:var(--soft);color:var(--ink);width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer;flex:none}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+.day{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.day b{font:700 13px Unbounded;color:var(--tq);background:var(--soft);border-radius:12px;padding:8px 10px;height:max-content;white-space:nowrap}
+.day p{margin:0}
+.box{background:var(--soft);border-radius:16px;padding:16px 18px;margin-top:14px}
+.box h4{margin:0 0 8px;font-size:15px}
+.box ul{margin:0;padding-inline-start:20px}
+.mf{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.mf .v{font-weight:700;font-size:18px}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="md">
+    <figure class="mph"><img id="mim" alt="" width="400" height="267"></figure><div class="mh"><h3 id="mt"></h3><button class="x" id="x" aria-label="Close">×</button></div>
+    <div class="meta" id="mm"></div>
+    <div id="mp"></div>
+    <div class="box"><h4 data-t="incT"></h4><ul id="mi"></ul></div>
+    <div class="mf"><span class="v" id="mv"></span><a class="btn" id="mb" target="_blank" rel="noopener" data-t="book"></a></div>
+  </div>
+</div>
+
+<script>
+{
+/* NARXLAR: har bir paket narxini shu yerga yozing, masalan "150 $" yoki "1 500 000 so'm". Bo'sh qolsa — "Narxi so'rov bo'yicha" chiqadi. */
+const NARX={
+ toshkent:"",samarqand:"",buxoro:"",xorazm:"",qoraqalpoq:"",qashqadaryo:"",surxondaryo:"",navoiy:"",jizzax:"",fargona:"",andijon:"",namangan:"",
+ sam_bux:"",sam_shah:"",bux_xiva:"",sam_bux_xiva:"",vodiy:"",sam_nur_bux:"",xiva_nukus:"",
+ z_toshkent:"",z_samarqand:"",z_buxoro:"",z_termiz:"",z_sam_bux:"",
+ amirsoy:"",chimyon:"",chorvoq:"",uch_maskan:"",
+ dubay:"",misr:"",phuket:"",maldiv:"",fukuok:"",malayziya:"",gruziya:"",trabzon:"",issiqkol:"",almati:"",piter:"",ozarbayjon:""
+};
+const TG="https://t.me/Avioratour";
+const HOT=[
+{img:"toshkent",t:["Toshkent","Ташкент","Tashkent"],h:[["Hilton Tashkent City",5,"8.9","hilton-tashkent-city"],["JW Marriott Hotel Tashkent",5,"9.3","jw-marriott-tashkent"],["Hyatt Regency Tashkent",5,"8.9","hyatt-regency-tashkent"],["Holiday Inn Tashkent City",4,"9.0","holiday-inn-tashkent-city-an-ihg"]]},
+{img:"samarqand",t:["Samarqand","Самарканд","Samarkand"],h:[["Mövenpick Samarkand",5,"8.9","registan-plaza-samarkand"],["Zarafshon Parkside",5,"9.2","zarafshon-parkside"],["Hilton Garden Inn Samarkand",4,"9.2","hilton-garden-inn-samarkand"],["Zilol Baxt",4,"9.1","zilol-baxt"]]},
+{img:"buxoro",t:["Buxoro","Бухара","Bukhara"],h:[["Marhaba Boutique",4,"9.3","marhaba"],["Barlos Boutique XVIII",4,"9.8","takla-makan"],["Zarafshon Hotel Bukhara",4,"8.9","zarafshon-bukhara"],["Yasmin",4,"9.1","yasmin"]]},
+{img:"xorazm",t:["Xiva","Хива","Khiva"],h:[["Farovon Khiva Hotel",5,"9.1","farovon-khiva"],["Nazira Boutique Hotel",4,"9.4","nazira-homestay-guesthouse-top-location"],["Qibla Tozabog",4,"9.1","qibla-tozabog-khiva5"],["Sulton-Sayyor",4,"8.7","khiva-sultan-sayor-guest-house"]]}];
+const HOTM=[
+{img:"jizzax",t:["Zomin","Заамин","Zaamin"],d:["Zomin milliy bog'idagi dam olish maskanlari: tog' havosi va archazorlar.","Курорты в Зааминском национальном парке: горный воздух и арчовые леса.","Resorts in Zaamin National Park: mountain air and juniper forests."]},
+{img:"amirsoy",t:["Amirsoy, Chimyon va Chorvoq","Амирсой, Чимган и Чарвак","Amirsoy, Chimgan and Charvak"],d:["Toshkent viloyatidagi tog' kurortlari va suv ombori bo'yi.","Горные курорты Ташкентской области и берег водохранилища.","Mountain resorts of Tashkent region and the reservoir shore."]}];
+
+const CR="Bernard Gagnon / Bgag (CC0), Tim Reckmann (CC BY 2.0), Azwar Thaufeeq (CC BY 3.0), Vyacheslav Argenberg (CC BY 4.0), Petar Milošević (CC BY-SA 4.0), Mirzozominiy (CC BY-SA 4.0), Stephanieadams99 (CC BY-SA 4.0), German Stimban (CC BY-SA 4.0), LBM1948 (CC BY-SA 4.0), Serhio Magpie (CC BY 4.0), Diego Delso (CC BY-SA 3.0), Elmschrat (CC BY-SA 4.0), V. Epiney (CC BY-SA 2.0), BSRF (CC BY-SA 4.0), Ds02006 (public domain), Александров (CC BY-SA 3.0), Avisadehh (CC0), BeshevI (CC BY-SA 4.0), 赤猫法師 (CC BY-SA 4.0), Muharramxon (CC BY 4.0), Benjamin Goetzinger (CC BY-SA 4.0), Jamshid Nurkulov (CC BY-SA 4.0), Koshekans (CC BY 4.0), Gennady Misko (CC BY-SA 3.0), ŠJů (CC BY-SA 3.0), JustAnotherCarDesigner (CC0), Bestalex (CC0), Ji-Elle (CC BY-SA 4.0), EgorovaSvetlana (CC BY-SA 4.0), SmartSer (CC BY-SA 4.0), Farsizabon (CC BY-SA 4.0), Shuhrataxmedov (CC BY-SA 3.0), Ramón from Llanera (CC BY-SA 2.0), Прикли (CC BY 4.0); To'y oshi va Toshkent oshi rasmlari — AI (Canva)";
+const T={
+uz:{cBx:"Buxoro",cXv:"Xiva",cAm:"Amirsoy",nHot:"Mehmonxonalar",sHot:"Turlarimizdagi shaharlarda 4–5 yulduzli, Booking'da yuqori baholangan mehmonxonalar. Shahar va sanangizni yozing — joyni band qilib beramiz.",hotN:"Raqam — mehmonxonaning Booking.com'dagi bahosi (2026-yil dekabr). Nomini bossangiz, Booking sahifasi ochiladi.",hotM:"Tog'larda dam olish",hotB:"Joy so'rash",adE:"Nega O'zbekiston?",adH:"Tarixi, xalqi va dasturxoni bilan sizni kutayotgan yurt",adP:"Mehmonlar O'zbekistonga ko'p asrlik tarixni o'rganish, xalqning urf-odatlari, madaniyati va qadriyatlari bilan tanishish uchun keladi. O'zbek xalqining mehmondo'stligi, bag'rikengligi va go'zal manzaralari har kimni o'ziga tortadi. O'zbekiston milliy taomlari bilan dunyoga mashhur — har bir viloyatning o'z taomi va o'z qadriyatlari bor.",ad1:"Tarix",ad1s:"Samarqand, Buxoro va Xiva yodgorliklari",ad2:"Urf-odat va qadriyatlar",ad2s:"Xalq bilan yaqindan tanishasiz",ad3:"Mehmondo'stlik",ad3s:"Ochiq va bag'rikeng odamlar",ad4:"Go'zal manzaralar",ad4s:"Tog'lar, ko'llar va qadimiy shaharlar",ad5:"Milliy taomlar",ad5s:"Har viloyatda o'ziga xos dasturxon",adB:"Turni tanlash",adC:"Bog'lanish",adF1:"Samarqand",adF2:"Xiva",adF3:"Chimyon",adF4:"Milliy taomlar",adF5:"Buxoro",adF6:"Zomin",adF7:"Chorvoq",adF8:"Amirsoy",nFood:"Milliy taomlar",sFood:"Turlarimizda nonushta va tushlik narxga kiradi. Tushlik mahalliy oshxonalarda bo'ladi — mana, O'zbekistonda nimalarni tatib ko'rasiz.",nTr:"Transport",sTr:"Toshkentdan boshlab butun yo'l narxga kiradi. Transportni guruh kattaligi va yo'nalishga qarab tanlaymiz.",nSrv:"Xizmatlar",sSrv:"Har bir mehmonga mos tur: kim uchun ekanini tanlang va shu guruhga tuzilgan paketlarni oching.",nArt:"Maqolalar",sArtx:"Turlarimizni qanday tashkil qilishimiz haqida.",read:"O'qish",pkT:"Paketlar",dan:"dan",cab:"Kanat yo'li chiptasi narxga kirmaydi.",eyb:"Samarqand · Buxoro · Xiva · Tog'lar",seeAbr:"Xorijiy turlar",capR:"Registon, Samarqand",stV:"viloyatga alohida tur",stU:"O'zbekiston bo'ylab paket",stA:"xorijiy yo'nalish",stL:"tilda sayt: o'zbek, rus, ingliz",incU:"O'zbekiston turlarida:",cUz:"O'zbekiston",cAe:"BAA",cMv:"Maldiv",cGe:"Gruziya",cred:"Foto: Wikimedia Commons — "+CR,nReg:"Viloyatlar bo'yicha turlar",nMulti:"2–3 viloyatli turlar",nZiy:"Ziyorat turlari",nRes:"Amirsoy, Chimyon, Chorvoq",nCon:"Aloqa",book:"Band qilish",
+h1a:"O'zbekiston bo'ylab",h1b:"sayohat va ziyorat",lead:"Samarqand, Buxoro va Xiva obidalari, allomalar qadamjolari, Amirsoy, Chimyon va Chorvoq tog'lari. Barcha turlar Toshkentdan boshlanadi: transport, gid, nonushta va tushlik narxga kiradi.",
+see:"Turlarni ko'rish",ask:"Telegramda so'rash",i1:"Transport",i2:"Gid",i3:"Nonushta",i4:"Tushlik",
+sReg:"Har bir viloyatga alohida tur: asosiy tarixiy obidalar, kun bo'yicha dastur.",sMulti:"Bir safarda ikki yoki uch viloyat. Vaqtni tejaysiz, ko'proq ko'rasiz.",sZiy:"Allomalar va avliyolar qadamjolariga ziyorat. Odob va tartibni gidimiz tushuntirib boradi.",sRes:"Toshkentdan bir yoki ikki kunlik tog' va suv bo'yida dam olish.",
+day:"kun",days:"kun",dayN:n=>n+"-kun",more:"Dastur",price:"Narxi so'rov bo'yicha",from:"1 kishi:",start:"Toshkentdan",incT:"Narxga kiradi",
+howT:"Qanday band qilinadi",s1t:"Turni tanlang",s1p:"Dasturni ochib, kunlar bo'yicha nimalar ko'rilishini o'qing.",s2t:"Telegramga yozing",s2p:"Tur nomi, sana va necha kishi ekanini yuboring.",s3t:"Sana va narx kelishiladi",s3p:"Biz bo'sh sanalarni va aniq narxni yozib beramiz.",
+conP:"Savollaringizga Telegram va telefon orqali javob beramiz.",phone:"Telefon",foot:"O'zbekiston bo'ylab turlar · Toshkent",msg:"Assalomu alaykum! Ushbu tur qiziqtirdi: ",nAbr:"Xorijga sayohat",sAbr:"Har bir fasl uchun ob-havosi qulay davlatlar. Barcha turlar Toshkentdan.",wT:"Qishda — issiq mamlakatlarga",wS:"Dekabr–mart: dengiz, quyosh va iliq havo",sT:"Yozda — salqin davlatlarga",sS:"Iyun–avgust: tog'lar, ko'llar va yengil havo",night:"kecha",season:"Mavsum",meal:"Ovqatlanish",see2:"Nimalarni ko'rish mumkin",oFly:"Aviachipta (borish-qaytish)",oRoad:"Toshkentdan borish-qaytish yo'li",oTr:"Aeroport – mehmonxona – aeroport transferi",oTr2:"Mehmonxonagacha transfer",oHot:"Mehmonxona",oIns:"Tibbiy sug'urta",exNote:"Ekskursiyalar narxga kiradimi — band qilishda aniqlashtiramiz."},
+ru:{cBx:"Бухара",cXv:"Хива",cAm:"Амирсой",nHot:"Гостиницы",sHot:"Отели 4–5 звёзд с высокой оценкой на Booking в городах наших туров. Напишите город и даты — забронируем номер.",hotN:"Цифра — оценка отеля на Booking.com (декабрь 2026). Нажмите на название, чтобы открыть страницу на Booking.",hotM:"Отдых в горах",hotB:"Запросить номер",adE:"Почему Узбекистан?",adH:"Страна, которая ждёт вас своей историей, людьми и дастарханом",adP:"Гости приезжают в Узбекистан, чтобы узнать его многовековую историю, познакомиться с обычаями, культурой и ценностями народа. Гостеприимство и открытость узбеков, красивые пейзажи никого не оставляют равнодушным. Узбекистан славится на весь мир своей национальной кухней — у каждой области свои блюда и свои традиции.",ad1:"История",ad1s:"Памятники Самарканда, Бухары и Хивы",ad2:"Обычаи и ценности",ad2s:"Близкое знакомство с народом",ad3:"Гостеприимство",ad3s:"Открытые и радушные люди",ad4:"Красивые пейзажи",ad4s:"Горы, озёра и древние города",ad5:"Национальная кухня",ad5s:"В каждой области свой дастархан",adB:"Выбрать тур",adC:"Связаться",adF1:"Самарканд",adF2:"Хива",adF3:"Чимган",adF4:"Национальная кухня",adF5:"Бухара",adF6:"Заамин",adF7:"Чарвак",adF8:"Амирсой",nFood:"Национальная кухня",sFood:"В наших турах завтрак и обед входят в стоимость. Обедаем в местных заведениях — вот что вы попробуете в Узбекистане.",nTr:"Транспорт",sTr:"Вся дорога из Ташкента входит в стоимость. Транспорт подбираем по размеру группы и маршруту.",nSrv:"Услуги",sSrv:"Тур под каждого гостя: выберите, для кого поездка, и откройте пакеты для этой группы.",nArt:"Статьи",sArtx:"О том, как мы организуем наши туры.",read:"Читать",pkT:"Пакеты",dan:"от",cab:"Билет на канатную дорогу оплачивается отдельно.",eyb:"Самарканд · Бухара · Хива · Горы",seeAbr:"Зарубежные туры",capR:"Регистан, Самарканд",stV:"отдельных туров по регионам",stU:"пакетов по Узбекистану",stA:"зарубежных направлений",stL:"языка: узбекский, русский, английский",incU:"В турах по Узбекистану:",cUz:"Узбекистан",cAe:"ОАЭ",cMv:"Мальдивы",cGe:"Грузия",cred:"Фото: Wikimedia Commons — "+CR,nReg:"Туры по регионам",nMulti:"Туры по 2–3 регионам",nZiy:"Зиёрат-туры",nRes:"Амирсой, Чимган, Чарвак",nCon:"Контакты",book:"Забронировать",
+h1a:"Путешествия и зиёрат",h1b:"по Узбекистану",lead:"Памятники Самарканда, Бухары и Хивы, святыни великих учёных, горы Амирсоя, Чимгана и Чарвака. Все туры начинаются в Ташкенте: транспорт, гид, завтрак и обед входят в стоимость.",
+see:"Смотреть туры",ask:"Спросить в Telegram",i1:"Транспорт",i2:"Гид",i3:"Завтрак",i4:"Обед",
+sReg:"Отдельный тур в каждый регион: главные исторические памятники, программа по дням.",sMulti:"Два или три региона за одну поездку. Экономите время и видите больше.",sZiy:"Посещение святынь и мест погребения великих учёных и святых. Гид расскажет о правилах и этикете.",sRes:"Горы и вода в один-два дня от Ташкента.",
+day:"день",days:"дн.",dayN:n=>"День "+n,more:"Программа",price:"Цена по запросу",from:"1 чел.:",start:"Из Ташкента",incT:"В стоимость входит",
+howT:"Как забронировать",s1t:"Выберите тур",s1p:"Откройте программу и посмотрите, что вы увидите в каждый день.",s2t:"Напишите в Telegram",s2p:"Укажите название тура, дату и количество человек.",s3t:"Согласуем дату и цену",s3p:"Мы пришлём свободные даты и точную стоимость.",
+conP:"Ответим на ваши вопросы в Telegram и по телефону.",phone:"Телефон",foot:"Туры по Узбекистану · Ташкент",msg:"Здравствуйте! Интересует тур: ",nAbr:"Зарубежные туры",sAbr:"Страны с комфортной погодой в каждый сезон. Все туры из Ташкента.",wT:"Зимой — в тёплые страны",wS:"Декабрь–март: море, солнце и тепло",sT:"Летом — в прохладные страны",sS:"Июнь–август: горы, озёра и лёгкий климат",night:"ночей",season:"Сезон",meal:"Питание",see2:"Что можно увидеть",oFly:"Авиабилеты (туда и обратно)",oRoad:"Дорога из Ташкента туда и обратно",oTr:"Трансфер аэропорт – отель – аэропорт",oTr2:"Трансфер до отеля",oHot:"Отель",oIns:"Медицинская страховка",exNote:"Входят ли экскурсии в стоимость — уточним при бронировании."},
+en:{cBx:"Bukhara",cXv:"Khiva",cAm:"Amirsoy",nHot:"Hotels",sHot:"4–5 star hotels with high Booking scores in the cities of our tours. Send us your city and dates and we will book your room.",hotN:"The number is the hotel's Booking.com score (December 2026). Tap a name to open its Booking page.",hotM:"Mountain stays",hotB:"Request a room",adE:"Why Uzbekistan?",adH:"A country waiting for you with its history, people and table",adP:"Guests come to Uzbekistan to learn its centuries-old history and to get to know the customs, culture and values of its people. The hospitality and open hearts of Uzbeks and the beautiful landscapes win everyone over. Uzbekistan is famous worldwide for its national cuisine — every region has its own dishes and its own traditions.",ad1:"History",ad1s:"Monuments of Samarkand, Bukhara and Khiva",ad2:"Customs and values",ad2s:"Meet the people up close",ad3:"Hospitality",ad3s:"Open, warm-hearted people",ad4:"Beautiful landscapes",ad4s:"Mountains, lakes and ancient cities",ad5:"National cuisine",ad5s:"A table of its own in every region",adB:"Choose a tour",adC:"Contact us",adF1:"Samarkand",adF2:"Khiva",adF3:"Chimgan",adF4:"National cuisine",adF5:"Bukhara",adF6:"Zaamin",adF7:"Charvak",adF8:"Amirsoy",nFood:"National cuisine",sFood:"Breakfast and lunch are included in our tours. Lunch is at local places — here is what you will taste in Uzbekistan.",nTr:"Transport",sTr:"All travel from Tashkent is included. We choose transport by group size and route.",nSrv:"Services",sSrv:"A tour for every guest: choose who the trip is for and open the packages built for that group.",nArt:"Articles",sArtx:"How we organise our tours.",read:"Read",pkT:"Packages",dan:"from",cab:"Cable car ticket not included.",eyb:"Samarkand · Bukhara · Khiva · Mountains",seeAbr:"Tours abroad",capR:"Registan, Samarkand",stV:"single-region tours",stU:"packages across Uzbekistan",stA:"destinations abroad",stL:"languages: Uzbek, Russian, English",incU:"Uzbekistan tours include:",cUz:"Uzbekistan",cAe:"UAE",cMv:"Maldives",cGe:"Georgia",cred:"Photos: Wikimedia Commons — "+CR,nReg:"Tours by region",nMulti:"2–3 region tours",nZiy:"Pilgrimage (ziyorat) tours",nRes:"Amirsoy, Chimgan, Charvak",nCon:"Contact",book:"Book now",
+h1a:"Travel and pilgrimage",h1b:"across Uzbekistan",lead:"The monuments of Samarkand, Bukhara and Khiva, the shrines of great scholars, and the mountains of Amirsoy, Chimgan and Charvak. Every tour starts in Tashkent, with transport, guide, breakfast and lunch included.",
+see:"View tours",ask:"Ask on Telegram",i1:"Transport",i2:"Guide",i3:"Breakfast",i4:"Lunch",
+sReg:"A separate tour for each region: the main historical sites with a day-by-day program.",sMulti:"Two or three regions in one trip. Save time and see more.",sZiy:"Visits to the shrines of great scholars and saints. Your guide explains the customs and etiquette.",sRes:"One- and two-day mountain and lake trips from Tashkent.",
+day:"day",days:"days",dayN:n=>"Day "+n,more:"Program",price:"Price on request",from:"Per person:",start:"From Tashkent",incT:"Included",
+howT:"How to book",s1t:"Choose a tour",s1p:"Open the program to see what you will visit each day.",s2t:"Message us on Telegram",s2p:"Send the tour name, your date and the number of people.",s3t:"We confirm date and price",s3p:"We reply with available dates and the exact price.",
+conP:"We answer your questions on Telegram and by phone.",phone:"Phone",foot:"Tours across Uzbekistan · Tashkent",msg:"Hello! I'm interested in this tour: ",nAbr:"Tours abroad",sAbr:"Countries with the right weather for each season. All tours depart from Tashkent.",wT:"Winter — warm countries",wS:"December–March: sea, sun and warm weather",sT:"Summer — cool countries",sS:"June–August: mountains, lakes and mild weather",night:"nights",season:"Season",meal:"Meals",see2:"What you can see",oFly:"Return flights",oRoad:"Return travel from Tashkent",oTr:"Airport – hotel – airport transfer",oTr2:"Transfer to the hotel",oHot:"Hotel",oIns:"Medical insurance",exNote:"Whether excursions are included is confirmed when you book."}
+};
+const R="Toshkentga qaytish.",RR="Возвращение в Ташкент.",RE="Return to Tashkent.";
+/* Saytda ko'rsatilmaydigan turlar (qaytarish uchun ro'yxatdan o'chiring) */
+const OFF=["toshkent","qoraqalpoq","qashqadaryo","surxondaryo","navoiy","fargona","andijon","namangan","sam_shah","vodiy","sam_nur_bux","xiva_nukus","z_toshkent","z_termiz"];
+const P=[
+// ---- VILOYATLAR
+{id:"toshkent",c:"v",i:"city",t:["Toshkent shahri","Ташкент","Tashkent city"],p:[
+["Hazrati Imom majmuasi va Usmon Mushafi, Ko'kaldosh madrasasi, Chorsu bozori, Amir Temur xiyoboni, Toshkent metrosi bekatlari, Mustaqillik maydoni.","Комплекс Хазрати Имам и Коран Усмана, медресе Кукельдаш, базар Чорсу, сквер Амира Темура, станции Ташкентского метро, площадь Мустакиллик.","Hazrati Imam complex and the Uthman Quran, Kukeldash madrasa, Chorsu bazaar, Amir Temur square, Tashkent metro stations, Independence Square."]]},
+{id:"samarqand",c:"v",i:"dome",t:["Samarqand","Самарканд","Samarkand"],p:[
+["Toshkentdan yo'lga chiqish. Registon maydoni (Ulug'bek, Sherdor va Tillakori madrasalari), Go'ri Amir maqbarasi, Bibixonim masjidi, Siyob bozori.","Выезд из Ташкента. Площадь Регистан (медресе Улугбека, Шердор и Тилля-Кари), мавзолей Гур-Эмир, мечеть Биби-Ханым, Сиабский базар.","Departure from Tashkent. Registan Square (Ulugbek, Sher-Dor and Tilla-Kari madrasas), Gur-e-Amir mausoleum, Bibi-Khanym mosque, Siab bazaar."],
+["Shohi Zinda majmuasi, Ulug'bek rasadxonasi, Afrosiyob muzeyi, Konigildagi qog'oz ustaxonasi. "+R,"Ансамбль Шахи-Зинда, обсерватория Улугбека, музей Афросиаб, мастерская бумаги в Конигиле. "+RR,"Shah-i-Zinda ensemble, Ulugbek observatory, Afrosiyab museum, the paper workshop in Konigil. "+RE]]},
+{id:"buxoro",c:"v",i:"dome",t:["Buxoro","Бухара","Bukhara"],p:[
+["Toshkentdan yo'lga chiqish. Ark qal'asi, Bolo hovuz masjidi, Ismoil Somoniy maqbarasi, Chashmai Ayub, Poyi Kalon majmuasi (Kalon minorasi, Kalon masjidi, Mir Arab madrasasi).","Выезд из Ташкента. Крепость Арк, мечеть Боло-Хауз, мавзолей Исмаила Самани, Чашма-Аюб, ансамбль Пои-Калян (минарет и мечеть Калян, медресе Мири-Араб).","Departure from Tashkent. Ark fortress, Bolo Hauz mosque, Ismail Samani mausoleum, Chashma-Ayub, Poi-Kalyan ensemble (Kalyan minaret and mosque, Mir-i-Arab madrasa)."],
+["Labi hovuz, Nodir Devonbegi madrasasi, savdo gumbazlari, Chor Minor, Sitorai Mohi Xosa saroyi. "+R,"Ляби-Хауз, медресе Надира Диванбеги, торговые купола, Чор-Минор, дворец Ситораи Мохи-Хоса. "+RR,"Lyabi-Hauz, Nadir Divan-Beghi madrasa, the trading domes, Chor-Minor, Sitorai Mokhi-Khosa palace. "+RE]]},
+{id:"xorazm",c:"v",i:"minar",t:["Xorazm (Xiva)","Хорезм (Хива)","Khorezm (Khiva)"],p:[
+["Toshkentdan Xorazmga yo'l. Ichan qal'a: Kalta minor, Muhammad Aminxon madrasasi, Ko'hna Ark, Juma masjidi, Islom Xo'ja minorasi.","Дорога из Ташкента в Хорезм. Ичан-Кала: Кальта-Минор, медресе Мухаммад Амин-хана, Куня-Арк, Джума-мечеть, минарет Ислам-Ходжа.","Travel from Tashkent to Khorezm. Itchan Kala: Kalta Minor, Muhammad Amin Khan madrasa, Kunya Ark, Juma mosque, Islam Khoja minaret."],
+["Pahlavon Mahmud maqbarasi, Toshhovli saroyi, Allaqulixon madrasasi, hunarmandlar ustaxonalari, Nurullaboy saroyi. "+R,"Мавзолей Пахлавана Махмуда, дворец Таш-Хаули, медресе Аллакули-хана, мастерские ремесленников, дворец Нуруллабая. "+RR,"Pahlavan Mahmud mausoleum, Tash-Hauli palace, Allakuli Khan madrasa, craft workshops, Nurullabay palace. "+RE]]},
+{id:"qoraqalpoq",c:"v",i:"fort",t:["Qoraqalpog'iston","Каракалпакстан","Karakalpakstan"],p:[
+["Toshkentdan Nukusga yo'l. I. V. Savitskiy nomidagi san'at muzeyi, Mizdahkan majmuasi.","Дорога из Ташкента в Нукус. Музей искусств имени И. В. Савицкого, комплекс Миздахкан.","Travel from Tashkent to Nukus. Savitsky Art Museum, Mizdakhan complex."],
+["Mo'ynoq: Orol dengizining sobiq qirg'og'idagi kemalar qabristoni va mahalliy muzey.","Муйнак: кладбище кораблей на бывшем берегу Арала и местный музей.","Muynak: the ship cemetery on the former Aral Sea shore and the local museum."],
+["Ellikqal'a qadimiy qal'alari: Tuproq qal'a, Ayoz qal'a. "+R,"Древние крепости Элликкалы: Топрак-кала, Аяз-кала. "+RR,"Ancient fortresses of Ellikkala: Toprak-Kala, Ayaz-Kala. "+RE]]},
+{id:"qashqadaryo",c:"v",i:"dome",t:["Qashqadaryo (Shahrisabz, Qarshi)","Кашкадарья (Шахрисабз, Карши)","Kashkadarya (Shakhrisabz, Karshi)"],p:[
+["Toshkentdan Shahrisabzga yo'l. Oqsaroy qoldiqlari, Amir Temur haykali, Dorut-Tilovat majmuasi (Ko'k gumbaz masjidi, Shamsiddin Kulol maqbarasi), Dorus-Saodat majmuasi.","Дорога из Ташкента в Шахрисабз. Руины Ак-Сарая, памятник Амиру Темуру, комплекс Дорут-Тиловат (мечеть Кок-Гумбаз, мавзолей Шамсиддина Кулола), комплекс Дорус-Саодат.","Travel from Tashkent to Shakhrisabz. Ak-Saray ruins, Amir Temur monument, Dorut-Tilovat complex (Kok-Gumbaz mosque, Shamsiddin Kulol mausoleum), Dorus-Saodat complex."],
+["Qarshi: Odina masjidi, Ko'k gumbaz jome masjidi. "+R,"Карши: мечеть Одина, соборная мечеть Кок-Гумбаз. "+RR,"Karshi: Odina mosque, Kok-Gumbaz Friday mosque. "+RE]]},
+{id:"surxondaryo",c:"v",i:"stupa",t:["Surxondaryo (Termiz)","Сурхандарья (Термез)","Surkhandarya (Termez)"],p:[
+["Toshkentdan Termizga yo'l. Al-Hakim at-Termiziy majmuasi, Termiz arxeologiya muzeyi.","Дорога из Ташкента в Термез. Комплекс аль-Хаким ат-Термизи, Термезский археологический музей.","Travel from Tashkent to Termez. Al-Hakim at-Termizi complex, Termez Archaeological Museum."],
+["Sulton Saodat majmuasi, Kokildor ota xonaqohi, buddaviylik yodgorliklari Fayoztepa va Qoratepa, Zurmala stupasi, Qirq qiz qal'asi.","Комплекс Султан-Саодат, ханака Кокильдор-ата, буддийские памятники Фаяз-тепа и Кара-тепа, ступа Зурмала, крепость Кырк-Кыз.","Sultan Saodat complex, Kokildor Ota khanaka, the Buddhist sites of Fayaz Tepe and Kara Tepe, Zurmala stupa, Kyrk-Kyz fortress."],
+["Sherobod: Imom Abu Iso at-Termiziy maqbarasi. "+R,"Шерабад: мавзолей имама Абу Исы ат-Термизи. "+RR,"Sherabad: Imam Abu Isa at-Termizi mausoleum. "+RE]]},
+{id:"navoiy",c:"v",i:"fort",t:["Navoiy (Nurota)","Навои (Нурата)","Navoi (Nurata)"],p:[
+["Toshkentdan yo'lga chiqish. Nurota: Chashma majmuasi va muqaddas buloq, Iskandar qal'asi qoldiqlari.","Выезд из Ташкента. Нурата: комплекс Чашма и святой источник, руины крепости Александра Македонского.","Departure from Tashkent. Nurata: Chashma complex and the holy spring, ruins of Alexander's fortress."],
+["Sarmishsoy qoyatosh suratlari, Rabot Malik karvonsaroyi va sardobasi. "+R,"Наскальные рисунки Сармишсая, караван-сарай Рабат-Малик и сардоба. "+RR,"Sarmishsay rock carvings, Rabat-i Malik caravanserai and its sardoba. "+RE]]},
+{id:"jizzax",c:"v",i:"mount",t:["Jizzax (Zomin)","Джизак (Заамин)","Jizzakh (Zaamin)"],p:[
+["Toshkentdan yo'lga chiqish. Ilono'tdi darasidagi Temur darvozasi.","Выезд из Ташкента. Ворота Тамерлана в ущелье Иланутты.","Departure from Tashkent. Tamerlane's Gate in the Ilan-Utdi gorge."],
+["Zomin milliy bog'i: archazorlar, tog' yo'llari va manzaralar. "+R,"Национальный парк Заамин: арчовые леса, горные тропы и виды. "+RR,"Zaamin National Park: juniper forests, mountain trails and views. "+RE]]},
+{id:"fargona",c:"v",i:"dome",t:["Farg'ona (Qo'qon, Rishton, Marg'ilon)","Фергана (Коканд, Риштан, Маргилан)","Fergana (Kokand, Rishtan, Margilan)"],p:[
+["Qamchiq dovoni orqali vodiyga yo'l. Qo'qon: Xudoyorxon o'rdasi, Jome masjidi, Norbo'tabiy madrasasi.","Дорога в долину через перевал Камчик. Коканд: дворец Худояр-хана, Джума-мечеть, медресе Нарбута-бия.","Travel to the valley over the Kamchik pass. Kokand: Khudayar Khan palace, Juma mosque, Narbutabiy madrasa."],
+["Rishton kulolchilik ustaxonalari, Marg'ilon: \"Yodgorlik\" ipak fabrikasi. "+R,"Керамические мастерские Риштана, Маргилан: шёлковая фабрика «Ёдгорлик». "+RR,"Rishtan ceramics workshops, Margilan: Yodgorlik silk factory. "+RE]]},
+{id:"andijon",c:"v",i:"dome",t:["Andijon","Андижан","Andijan"],p:[
+["Qamchiq dovoni orqali Andijonga yo'l. Andijon Jome masjidi va madrasasi.","Дорога в Андижан через перевал Камчик. Джума-мечеть и медресе Андижана.","Travel to Andijan over the Kamchik pass. Andijan Juma mosque and madrasa."],
+["Bobur nomidagi bog' (Bog'i Bobur) va Bobur adabiy muzeyi. "+R,"Парк имени Бабура (Боги Бобур) и литературный музей Бабура. "+RR,"Babur Park (Bogi Bobur) and the Babur literary museum. "+RE]]},
+{id:"namangan",c:"v",i:"dome",t:["Namangan","Наманган","Namangan"],p:[
+["Qamchiq dovoni orqali Namanganga yo'l. Mulla Qirg'iz madrasasi, Xo'ja Amin maqbarasi.","Дорога в Наманган через перевал Камчик. Медресе Мулла Киргиз, мавзолей Ходжа Амина.","Travel to Namangan over the Kamchik pass. Mullah Kyrgyz madrasa, Khoja Amin mausoleum."],
+["Axsikent qadimiy shahri xarobalari. "+R,"Руины древнего города Ахсикент. "+RR,"Ruins of the ancient city of Akhsikent. "+RE]]},
+// ---- KO'P VILOYATLI
+{id:"sam_bux",c:"m",i:"dome",t:["Samarqand + Buxoro","Самарканд + Бухара","Samarkand + Bukhara"],p:[
+["Toshkentdan Samarqandga. Registon, Go'ri Amir, Bibixonim masjidi, Shohi Zinda.","Из Ташкента в Самарканд. Регистан, Гур-Эмир, мечеть Биби-Ханым, Шахи-Зинда.","Tashkent to Samarkand. Registan, Gur-e-Amir, Bibi-Khanym mosque, Shah-i-Zinda."],
+["Ulug'bek rasadxonasi, so'ng Buxoroga yo'l. Kechqurun Labi hovuz atrofida sayr.","Обсерватория Улугбека, затем дорога в Бухару. Вечерняя прогулка у Ляби-Хауза.","Ulugbek observatory, then on to Bukhara. Evening walk around Lyabi-Hauz."],
+["Buxoro: Ark qal'asi, Poyi Kalon, savdo gumbazlari, Ismoil Somoniy maqbarasi. "+R,"Бухара: крепость Арк, Пои-Калян, торговые купола, мавзолей Исмаила Самани. "+RR,"Bukhara: Ark fortress, Poi-Kalyan, the trading domes, Ismail Samani mausoleum. "+RE]]},
+{id:"sam_shah",c:"m",i:"dome",t:["Samarqand + Shahrisabz","Самарканд + Шахрисабз","Samarkand + Shakhrisabz"],p:[
+["Toshkentdan Samarqandga. Registon, Go'ri Amir, Bibixonim masjidi, Shohi Zinda.","Из Ташкента в Самарканд. Регистан, Гур-Эмир, мечеть Биби-Ханым, Шахи-Зинда.","Tashkent to Samarkand. Registan, Gur-e-Amir, Bibi-Khanym mosque, Shah-i-Zinda."],
+["Taxtaqoracha dovoni orqali Shahrisabzga: Oqsaroy, Dorut-Tilovat, Dorus-Saodat. "+R,"Через перевал Тахтакарача в Шахрисабз: Ак-Сарай, Дорут-Тиловат, Дорус-Саодат. "+RR,"Over the Takhtakaracha pass to Shakhrisabz: Ak-Saray, Dorut-Tilovat, Dorus-Saodat. "+RE]]},
+{id:"bux_xiva",c:"m",i:"minar",t:["Buxoro + Xiva","Бухара + Хива","Bukhara + Khiva"],p:[
+["Toshkentdan Buxoroga. Ark qal'asi, Bolo hovuz, Ismoil Somoniy maqbarasi, Poyi Kalon, Labi hovuz.","Из Ташкента в Бухару. Крепость Арк, Боло-Хауз, мавзолей Исмаила Самани, Пои-Калян, Ляби-Хауз.","Tashkent to Bukhara. Ark fortress, Bolo Hauz, Ismail Samani mausoleum, Poi-Kalyan, Lyabi-Hauz."],
+["Qizilqum orqali Xivaga yo'l. Kechqurun Ichan qal'a bo'ylab sayr.","Дорога в Хиву через Кызылкум. Вечерняя прогулка по Ичан-Кале.","Across the Kyzylkum to Khiva. Evening walk in Itchan Kala."],
+["Ichan qal'a: Kalta minor, Ko'hna Ark, Juma masjidi, Pahlavon Mahmud maqbarasi, Toshhovli saroyi. "+R,"Ичан-Кала: Кальта-Минор, Куня-Арк, Джума-мечеть, мавзолей Пахлавана Махмуда, дворец Таш-Хаули. "+RR,"Itchan Kala: Kalta Minor, Kunya Ark, Juma mosque, Pahlavan Mahmud mausoleum, Tash-Hauli palace. "+RE]]},
+{id:"sam_bux_xiva",c:"m",i:"minar",t:["Samarqand + Buxoro + Xiva","Самарканд + Бухара + Хива","Samarkand + Bukhara + Khiva"],p:[
+["Toshkentdan Samarqandga. Registon, Go'ri Amir, Bibixonim masjidi, Siyob bozori.","Из Ташкента в Самарканд. Регистан, Гур-Эмир, мечеть Биби-Ханым, Сиабский базар.","Tashkent to Samarkand. Registan, Gur-e-Amir, Bibi-Khanym mosque, Siab bazaar."],
+["Shohi Zinda, Ulug'bek rasadxonasi, Afrosiyob muzeyi. Buxoroga yo'l.","Шахи-Зинда, обсерватория Улугбека, музей Афросиаб. Дорога в Бухару.","Shah-i-Zinda, Ulugbek observatory, Afrosiyab museum. On to Bukhara."],
+["Buxoro: Ark qal'asi, Ismoil Somoniy maqbarasi, Poyi Kalon, savdo gumbazlari, Labi hovuz, Chor Minor.","Бухара: крепость Арк, мавзолей Исмаила Самани, Пои-Калян, торговые купола, Ляби-Хауз, Чор-Минор.","Bukhara: Ark fortress, Ismail Samani mausoleum, Poi-Kalyan, the trading domes, Lyabi-Hauz, Chor-Minor."],
+["Qizilqum orqali Xivaga yo'l. Kechqurun Ichan qal'a bo'ylab sayr.","Дорога в Хиву через Кызылкум. Вечерняя прогулка по Ичан-Кале.","Across the Kyzylkum to Khiva. Evening walk in Itchan Kala."],
+["Ichan qal'a: Kalta minor, Ko'hna Ark, Juma masjidi, Islom Xo'ja minorasi, Pahlavon Mahmud maqbarasi. "+R,"Ичан-Кала: Кальта-Минор, Куня-Арк, Джума-мечеть, минарет Ислам-Ходжа, мавзолей Пахлавана Махмуда. "+RR,"Itchan Kala: Kalta Minor, Kunya Ark, Juma mosque, Islam Khoja minaret, Pahlavan Mahmud mausoleum. "+RE]]},
+{id:"vodiy",c:"m",i:"dome",t:["Farg'ona vodiysi: Farg'ona + Andijon + Namangan","Ферганская долина: Фергана + Андижан + Наманган","Fergana Valley: Fergana + Andijan + Namangan"],p:[
+["Qamchiq dovoni orqali vodiyga. Qo'qon: Xudoyorxon o'rdasi, Jome masjidi. Rishton kulolchilik ustaxonalari.","Через перевал Камчик в долину. Коканд: дворец Худояр-хана, Джума-мечеть. Керамические мастерские Риштана.","Over the Kamchik pass into the valley. Kokand: Khudayar Khan palace, Juma mosque. Rishtan ceramics workshops."],
+["Marg'ilon: \"Yodgorlik\" ipak fabrikasi. Andijon: Bog'i Bobur va Bobur adabiy muzeyi.","Маргилан: шёлковая фабрика «Ёдгорлик». Андижан: парк Боги Бобур и литературный музей Бабура.","Margilan: Yodgorlik silk factory. Andijan: Bogi Bobur park and the Babur literary museum."],
+["Namangan: Mulla Qirg'iz madrasasi, Xo'ja Amin maqbarasi. "+R,"Наманган: медресе Мулла Киргиз, мавзолей Ходжа Амина. "+RR,"Namangan: Mullah Kyrgyz madrasa, Khoja Amin mausoleum. "+RE]]},
+{id:"sam_nur_bux",c:"m",i:"fort",t:["Samarqand + Nurota + Buxoro","Самарканд + Нурата + Бухара","Samarkand + Nurata + Bukhara"],p:[
+["Toshkentdan Samarqandga. Registon, Go'ri Amir, Bibixonim masjidi, Shohi Zinda.","Из Ташкента в Самарканд. Регистан, Гур-Эмир, мечеть Биби-Ханым, Шахи-Зинда.","Tashkent to Samarkand. Registan, Gur-e-Amir, Bibi-Khanym mosque, Shah-i-Zinda."],
+["Nurotaga yo'l: Chashma majmuasi va muqaddas buloq, Iskandar qal'asi qoldiqlari.","Дорога в Нурату: комплекс Чашма и святой источник, руины крепости Александра.","On to Nurata: Chashma complex and the holy spring, ruins of Alexander's fortress."],
+["Buxoroga yo'lda Rabot Malik karvonsaroyi va sardobasi. Kechqurun Labi hovuz.","По пути в Бухару — караван-сарай Рабат-Малик и сардоба. Вечером Ляби-Хауз.","On the way to Bukhara: Rabat-i Malik caravanserai and sardoba. Evening at Lyabi-Hauz."],
+["Buxoro: Ark qal'asi, Ismoil Somoniy maqbarasi, Poyi Kalon, savdo gumbazlari. "+R,"Бухара: крепость Арк, мавзолей Исмаила Самани, Пои-Калян, торговые купола. "+RR,"Bukhara: Ark fortress, Ismail Samani mausoleum, Poi-Kalyan, the trading domes. "+RE]]},
+{id:"xiva_nukus",c:"m",i:"fort",t:["Xiva + Nukus","Хива + Нукус","Khiva + Nukus"],p:[
+["Toshkentdan Xorazmga. Ichan qal'a: Kalta minor, Ko'hna Ark, Juma masjidi, Islom Xo'ja minorasi.","Из Ташкента в Хорезм. Ичан-Кала: Кальта-Минор, Куня-Арк, Джума-мечеть, минарет Ислам-Ходжа.","Tashkent to Khorezm. Itchan Kala: Kalta Minor, Kunya Ark, Juma mosque, Islam Khoja minaret."],
+["Pahlavon Mahmud maqbarasi, Toshhovli saroyi. Nukusga yo'lda Ellikqal'a: Tuproq qal'a va Ayoz qal'a.","Мавзолей Пахлавана Махмуда, дворец Таш-Хаули. По пути в Нукус — Элликкала: Топрак-кала и Аяз-кала.","Pahlavan Mahmud mausoleum, Tash-Hauli palace. On the way to Nukus: Ellikkala's Toprak-Kala and Ayaz-Kala."],
+["Nukus: I. V. Savitskiy nomidagi san'at muzeyi, Mizdahkan majmuasi. "+R,"Нукус: музей искусств имени И. В. Савицкого, комплекс Миздахкан. "+RR,"Nukus: Savitsky Art Museum, Mizdakhan complex. "+RE]]},
+// ---- ZIYORAT
+{id:"z_toshkent",c:"z",i:"moon",t:["Toshkent ziyorati","Зиёрат по Ташкенту","Tashkent pilgrimage"],p:[
+["Hazrati Imom majmuasi: Qaffol Shoshiy maqbarasi, Muyi Muborak madrasasi va Usmon Mushafi. Shayx Xovandi Tohur majmuasi. Zangiota majmuasi.","Комплекс Хазрати Имам: мавзолей Каффаля Шаши, медресе Муйи Муборак и Коран Усмана. Комплекс Шейха Ховенди ат-Тахура. Комплекс Зангиата.","Hazrati Imam complex: Kaffal Shashi mausoleum, Muyi Muborak madrasa and the Uthman Quran. Sheikh Khovendi at-Tahur complex. Zangiata complex."]]},
+{id:"z_samarqand",c:"z",i:"moon",t:["Samarqand ziyorati","Зиёрат по Самарканду","Samarkand pilgrimage"],p:[
+["Toshkentdan yo'lga chiqish. Imom al-Buxoriy majmuasi, Imom Moturidiy maqbarasi, Xo'ja Doniyor maqbarasi.","Выезд из Ташкента. Комплекс имама аль-Бухари, мавзолей имама аль-Матуриди, мавзолей Ходжа Данияр.","Departure from Tashkent. Imam al-Bukhari complex, Imam al-Maturidi mausoleum, Khoja Daniyar mausoleum."],
+["Shohi Zinda (Qusam ibn Abbos maqbarasi), Ruhobod maqbarasi, Go'ri Amir, Xo'ja Ahror Valiy majmuasi. "+R,"Шахи-Зинда (мавзолей Кусама ибн Аббаса), мавзолей Рухабад, Гур-Эмир, комплекс Ходжа Ахрара Вали. "+RR,"Shah-i-Zinda (Qusam ibn Abbas mausoleum), Rukhabad mausoleum, Gur-e-Amir, Khoja Ahrar Vali complex. "+RE]]},
+{id:"z_buxoro",c:"z",i:"moon",t:["Buxoro: Yetti pir ziyorati","Бухара: зиёрат «Семь святых»","Bukhara: the Seven Saints"],p:[
+["Toshkentdan Buxoroga. Bahouddin Naqshband majmuasi, Sayyid Amir Kulol va Muhammad Boboyi Samosiy maqbaralari.","Из Ташкента в Бухару. Комплекс Бахауддина Накшбанда, мавзолеи Саида Амира Кулола и Мухаммада Бабаи Самаси.","Tashkent to Bukhara. Bahauddin Naqshband complex, the mausoleums of Sayyid Amir Kulal and Muhammad Baba Samasi."],
+["Abdulxoliq G'ijduvoniy, Xoja Orif Revgariy, Mahmud Anjir Fag'naviy va Ali Romitaniy maqbaralari. "+R,"Мавзолеи Абдулхалика Гиждувани, Ходжа Арифа Ревгари, Махмуда Анжира Фагнави и Али Рамитани. "+RR,"The mausoleums of Abdulkhaliq Gijduvani, Khoja Arif Revgari, Mahmud Anjir Faghnavi and Ali Ramitani. "+RE]]},
+{id:"z_termiz",c:"z",i:"moon",t:["Termiz ziyorati","Зиёрат по Термезу","Termez pilgrimage"],p:[
+["Toshkentdan Termizga. Al-Hakim at-Termiziy majmuasi, Sulton Saodat majmuasi.","Из Ташкента в Термез. Комплекс аль-Хаким ат-Термизи, комплекс Султан-Саодат.","Tashkent to Termez. Al-Hakim at-Termizi complex, Sultan Saodat complex."],
+["Kokildor ota xonaqohi, Sherobodda Imom Abu Iso at-Termiziy maqbarasi. "+R,"Ханака Кокильдор-ата, мавзолей имама Абу Исы ат-Термизи в Шерабаде. "+RR,"Kokildor Ota khanaka, Imam Abu Isa at-Termizi mausoleum in Sherabad. "+RE]]},
+{id:"z_sam_bux",c:"z",i:"moon",t:["Samarqand + Buxoro ziyorati","Зиёрат: Самарканд + Бухара","Samarkand + Bukhara pilgrimage"],p:[
+["Toshkentdan Samarqandga. Imom al-Buxoriy majmuasi, Imom Moturidiy maqbarasi, Xo'ja Doniyor maqbarasi.","Из Ташкента в Самарканд. Комплекс имама аль-Бухари, мавзолей имама аль-Матуриди, мавзолей Ходжа Данияр.","Tashkent to Samarkand. Imam al-Bukhari complex, Imam al-Maturidi mausoleum, Khoja Daniyar mausoleum."],
+["Shohi Zinda (Qusam ibn Abbos maqbarasi), Ruhobod maqbarasi, Xo'ja Ahror Valiy majmuasi. Buxoroga yo'l.","Шахи-Зинда (мавзолей Кусама ибн Аббаса), мавзолей Рухабад, комплекс Ходжа Ахрара Вали. Дорога в Бухару.","Shah-i-Zinda (Qusam ibn Abbas mausoleum), Rukhabad mausoleum, Khoja Ahrar Vali complex. On to Bukhara."],
+["Bahouddin Naqshband majmuasi, Sayyid Amir Kulol, Muhammad Boboyi Samosiy va Ali Romitaniy maqbaralari.","Комплекс Бахауддина Накшбанда, мавзолеи Саида Амира Кулола, Мухаммада Бабаи Самаси и Али Рамитани.","Bahauddin Naqshband complex, the mausoleums of Sayyid Amir Kulal, Muhammad Baba Samasi and Ali Ramitani."],
+["Abdulxoliq G'ijduvoniy, Xoja Orif Revgariy va Mahmud Anjir Fag'naviy maqbaralari. "+R,"Мавзолеи Абдулхалика Гиждувани, Ходжа Арифа Ревгари и Махмуда Анжира Фагнави. "+RR,"The mausoleums of Abdulkhaliq Gijduvani, Khoja Arif Revgari and Mahmud Anjir Faghnavi. "+RE]]},
+// ---- DAM OLISH
+{id:"amirsoy",c:"r",i:"mount",t:["Amirsoy","Амирсой","Amirsoy"],p:[
+["Toshkentdan Amirsoy tog' kurortiga. Kanat yo'lida tog'ga chiqish; qishda chang'i va snoubord, yilning boshqa fasllarida tog' sayri. "+R,"Из Ташкента на горный курорт Амирсой. Подъём по канатной дороге; зимой лыжи и сноуборд, в другое время года — прогулки в горах. "+RR,"Tashkent to Amirsoy mountain resort. Ride the cable car up; skiing and snowboarding in winter, mountain walks the rest of the year. "+RE]]},
+{id:"chimyon",c:"r",i:"mount",t:["Chimyon + Beldersoy","Чимган + Бельдерсай","Chimgan + Beldersay"],p:[
+["Toshkentdan Chimyon tog'lariga. Beldersoy kanat yo'li, Chimyon dam olish maskani, tog' manzaralari. "+R,"Из Ташкента в Чимганские горы. Канатная дорога Бельдерсай, зона отдыха Чимган, горные виды. "+RR,"Tashkent to the Chimgan mountains. Beldersay cable car, Chimgan resort area, mountain views. "+RE]]},
+{id:"chorvoq",c:"r",i:"lake",t:["Chorvoq","Чарвак","Charvak"],p:[
+["Toshkentdan Chorvoq suv omboriga. Manzarali joylarda to'xtash, suv bo'yida dam olish; yozda suzish mumkin. "+R,"Из Ташкента к Чарвакскому водохранилищу. Остановки на смотровых площадках, отдых у воды; летом можно купаться. "+RR,"Tashkent to Charvak reservoir. Stops at viewpoints and time by the water; swimming in summer. "+RE]]},
+{id:"uch_maskan",c:"r",i:"lake",t:["Chorvoq + Chimyon + Amirsoy","Чарвак + Чимган + Амирсой","Charvak + Chimgan + Amirsoy"],p:[
+["Toshkentdan Chorvoqqa: suv bo'yida dam olish. So'ng Chimyon: Beldersoy kanat yo'li.","Из Ташкента на Чарвак: отдых у воды. Затем Чимган: канатная дорога Бельдерсай.","Tashkent to Charvak for time by the water, then Chimgan and the Beldersay cable car."],
+["Amirsoy: kanat yo'li, qishda chang'i va snoubord, boshqa fasllarda tog' sayri. "+R,"Амирсой: канатная дорога, зимой лыжи и сноуборд, в другое время — прогулки в горах. "+RR,"Amirsoy: cable car, skiing and snowboarding in winter, mountain walks in other seasons. "+RE]]}
+].filter(p=>!OFF.includes(p.id));
+const M3=["Kuniga 3 mahal","3-разовое питание","3 meals a day"],AI=["Hammasi kiritilgan (All inclusive)","Всё включено (All inclusive)","All inclusive"],HB=["Nonushta va kechki ovqat","Завтрак и ужин","Breakfast and dinner"],BB=["Nonushta","Завтрак","Breakfast"];
+const A=[
+{id:"dubay",c:"w",i:"beach",n:5,t:["BAA: Dubay","ОАЭ: Дубай","UAE: Dubai"],sea:["Noyabr–mart","Ноябрь–март","November–March"],m:HB,h:["Burj Xalifa, Dubay Mall va favvoralar shousi, Dubay Marina, cho'l safari, Abu-Dabidagi Shayx Zoyid masjidi.","Бурдж-Халифа, Dubai Mall и шоу фонтанов, Дубай Марина, сафари по пустыне, мечеть шейха Зайда в Абу-Даби.","Burj Khalifa, Dubai Mall and the fountain show, Dubai Marina, desert safari, Sheikh Zayed Mosque in Abu Dhabi."]},
+{id:"misr",c:"w",i:"beach",n:7,t:["Misr: Sharm ash-Shayx","Египет: Шарм-эль-Шейх","Egypt: Sharm El Sheikh"],sea:["Oktabr–aprel","Октябрь–апрель","October–April"],m:AI,h:["Qizil dengiz marjon riflari, snorkeling va g'avvoslik, Ras-Muhammad milliy bog'i, Sinay tog'i.","Коралловые рифы Красного моря, снорклинг и дайвинг, национальный парк Рас-Мохаммед, гора Синай.","Red Sea coral reefs, snorkelling and diving, Ras Mohammed National Park, Mount Sinai."]},
+{id:"phuket",c:"w",i:"beach",n:6,t:["Tailand: Phuket","Таиланд: Пхукет","Thailand: Phuket"],sea:["Noyabr–aprel","Ноябрь–апрель","November–April"],m:M3,h:["Phi-Phi orollari, Phang Nga ko'rfazi, Patong plyaji, Katta Budda haykali.","Острова Пхи-Пхи, залив Пханг Нга, пляж Патонг, статуя Большого Будды.","Phi Phi Islands, Phang Nga Bay, Patong Beach, the Big Buddha."]},
+{id:"maldiv",c:"w",i:"beach",n:7,t:["Maldiv orollari","Мальдивы","Maldives"],sea:["Dekabr–aprel","Декабрь–апрель","December–April"],m:M3,h:["Okean bo'yidagi orol-kurortlar, suv ustidagi villalar, snorkeling va marjon riflari.","Курортные острова в океане, виллы над водой, снорклинг и коралловые рифы.","Island resorts in the ocean, overwater villas, snorkelling and coral reefs."]},
+{id:"fukuok",c:"w",i:"beach",n:6,t:["Vetnam: Fukuok oroli","Вьетнам: остров Фукуок","Vietnam: Phu Quoc"],sea:["Noyabr–aprel","Ноябрь–апрель","November–April"],m:BB,h:["Sao plyaji, Hon Thom oroliga kanat yo'li, tungi bozor, orol bo'ylab qayiq sayri.","Пляж Сао, канатная дорога на остров Хон Тхом, ночной рынок, морские прогулки по островам.","Sao Beach, the cable car to Hon Thom island, the night market, island-hopping boat trips."]},
+{id:"malayziya",c:"w",i:"city",n:9,t:["Malayziya: Kuala-Lumpur","Малайзия: Куала-Лумпур","Malaysia: Kuala Lumpur"],sea:["Dekabr–mart","Декабрь–март","December–March"],m:BB,h:["Petronas minoralari, Batu g'orlari, Merdeka maydoni, Genting tog'lari.","Башни Петронас, пещеры Бату, площадь Мердека, горы Гентинг.","Petronas Towers, Batu Caves, Merdeka Square, Genting Highlands."]},
+{id:"gruziya",c:"s",i:"mount",n:6,t:["Gruziya: Tbilisi + Kazbegi","Грузия: Тбилиси + Казбеги","Georgia: Tbilisi + Kazbegi"],sea:["Iyun–sentabr","Июнь–сентябрь","June–September"],m:BB,h:["Tbilisi eski shahri, Narikala qal'asi, Mtsxeta, Kazbegi tog'larida Gergeti Uchlik cherkovi.","Старый Тбилиси, крепость Нарикала, Мцхета, церковь Гергети Цминда Самеба в горах Казбеги.","Old Tbilisi, Narikala fortress, Mtskheta, Gergeti Trinity Church in the Kazbegi mountains."]},
+{id:"trabzon",c:"s",i:"lake",n:7,t:["Turkiya: Trabzon (Qora dengiz)","Турция: Трабзон (Чёрное море)","Turkey: Trabzon (Black Sea)"],sea:["Iyun–sentabr","Июнь–сентябрь","June–September"],m:BB,h:["Uzungyol ko'li, Sumela monastiri, Ayder yaylovi, Qora dengiz sohili.","Озеро Узунгёль, монастырь Сумела, плато Айдер, побережье Чёрного моря.","Uzungöl lake, Sümela Monastery, Ayder plateau, the Black Sea coast."]},
+{id:"issiqkol",c:"s",i:"lake",n:5,o:1,t:["Qirg'iziston: Issiqko'l","Кыргызстан: Иссык-Куль","Kyrgyzstan: Issyk-Kul"],sea:["Iyul–avgust","Июль–август","July–August"],m:M3,h:["Cho'lpon-Ota plyajlari, qoyatosh suratlari ochiq osmon ostidagi muzeyi, Jeti-O'g'uz qoyalari, tog' manzaralari.","Пляжи Чолпон-Аты, музей петроглифов под открытым небом, скалы Джеты-Огуз, горные виды.","Cholpon-Ata beaches, the open-air petroglyph museum, Jeti-Oguz rocks, mountain views."]},
+{id:"almati",c:"s",i:"mount",n:4,o:1,t:["Qozog'iston: Almati","Казахстан: Алматы","Kazakhstan: Almaty"],sea:["Iyun–sentabr","Июнь–сентябрь","June–September"],m:BB,h:["Katta Almati ko'li, Shimbuloq, Medeu, Ko'k-Tobe tepaligi.","Большое Алматинское озеро, Шымбулак, Медеу, гора Кок-Тобе.","Big Almaty Lake, Shymbulak, Medeu, Kok-Tobe hill."]},
+{id:"piter",c:"s",i:"city",n:5,t:["Rossiya: Sankt-Peterburg","Россия: Санкт-Петербург","Russia: Saint Petersburg"],sea:["Iyun–avgust (oq tunlar — iyun)","Июнь–август (белые ночи — июнь)","June–August (White Nights — June)"],m:HB,h:["Ermitaj, Petergof favvoralari, Neva bo'ylab kema sayri, ko'priklarning ochilishi.","Эрмитаж, фонтаны Петергофа, прогулка на теплоходе по Неве, развод мостов.","The Hermitage, Peterhof fountains, a boat trip on the Neva, the opening of the bridges."]},
+{id:"ozarbayjon",c:"s",i:"mount",n:6,t:["Ozarbayjon: Boku + Qabala","Азербайджан: Баку + Габала","Azerbaijan: Baku + Gabala"],sea:["Iyun–sentabr","Июнь–сентябрь","June–September"],m:BB,h:["Boku Ichari Shahar, Olov minoralari, Qabala tog'larida Tufandag kanat yo'li, Nohur ko'li.","Ичери-шехер в Баку, Пламенные башни, канатная дорога Туфандаг в горах Габалы, озеро Нохур.","Baku's Old City, the Flame Towers, Tufandag cable car in the Gabala mountains, Lake Nohur."]}
+];
+const XP=[
+{id:"x_ziyorat",c:"x",i:"moon",t:["Imom al-Buxoriy izidan: Samarqand va Buxoro ziyorati","По следам имама аль-Бухари: зиёрат в Самарканде и Бухаре","In the footsteps of Imam al-Bukhari: Samarkand and Bukhara pilgrimage"],p:[
+["Toshkent: Hazrati Imom majmuasi va Usmon Mushafi. Afrosiyob poyezdida Samarqandga.","Ташкент: комплекс Хазрати Имам и Коран Усмана. Поезд «Афросиаб» в Самарканд.","Tashkent: Hazrati Imam complex and the Uthman Quran. Afrosiyob train to Samarkand."],
+["Imom al-Buxoriy majmuasi, Imom Moturidiy maqbarasi, Xo'ja Doniyor maqbarasi, Shohi Zinda (Qusam ibn Abbos maqbarasi).","Комплекс имама аль-Бухари, мавзолей имама аль-Матуриди, мавзолей Ходжа Данияр, Шахи-Зинда (мавзолей Кусама ибн Аббаса).","Imam al-Bukhari complex, Imam al-Maturidi mausoleum, Khoja Daniyar mausoleum, Shah-i-Zinda (Qusam ibn Abbas mausoleum)."],
+["Poyezdda Buxoroga. Bahouddin Naqshband majmuasi, Chor Bakr majmuasi.","Поезд в Бухару. Комплекс Бахауддина Накшбанда, комплекс Чор-Бакр.","Train to Bukhara. Bahauddin Naqshband complex, Chor-Bakr complex."],
+["G'ijduvonda Abdulxoliq G'ijduvoniy maqbarasi, Buxoroda Poyi Kalon majmuasi. Poyezdda Toshkentga qaytish.","Мавзолей Абдулхалика Гиждувани в Гиждуване, ансамбль Пои-Калян в Бухаре. Поезд в Ташкент.","Abdulkhaliq Gijduvani mausoleum in Gijduvan, Poi-Kalyan ensemble in Bukhara. Train back to Tashkent."]]},
+{id:"x_classic",c:"x",i:"minar",t:["Buyuk Ipak yo'li klassikasi: Xiva, Buxoro, Samarqand","Классика Великого шёлкового пути: Хива, Бухара, Самарканд","Silk Road classic: Khiva, Bukhara, Samarkand"],p:[
+["Toshkent: Hazrati Imom majmuasi va Usmon Mushafi, Chorsu bozori, Toshkent metrosi bekatlari.","Ташкент: комплекс Хазрати Имам и Коран Усмана, базар Чорсу, станции метро.","Tashkent: Hazrati Imam complex and the Uthman Quran, Chorsu bazaar, metro stations."],
+["Urganchga uchish. Xiva, Ichan qal'a: Kalta minor, Ko'hna Ark, Juma masjidi, Islom Xo'ja minorasi.","Перелёт в Ургенч. Хива, Ичан-Кала: Кальта-Минор, Куня-Арк, Джума-мечеть, минарет Ислам-Ходжа.","Flight to Urgench. Khiva, Itchan Kala: Kalta Minor, Kunya Ark, Juma mosque, Islam Khoja minaret."],
+["Qizilqum cho'li orqali Buxoroga yo'l. Kechqurun Labi hovuz atrofida sayr.","Дорога в Бухару через пустыню Кызылкум. Вечерняя прогулка у Ляби-Хауза.","Across the Kyzylkum desert to Bukhara. Evening walk around Lyabi-Hauz."],
+["Buxoro: Ark qal'asi, Ismoil Somoniy maqbarasi, Poyi Kalon, savdo gumbazlari, Chor Minor.","Бухара: крепость Арк, мавзолей Исмаила Самани, Пои-Калян, торговые купола, Чор-Минор.","Bukhara: Ark fortress, Ismail Samani mausoleum, Poi-Kalyan, the trading domes, Chor-Minor."],
+["G'ijduvon kulolchilik ustaxonasi orqali Samarqandga yo'l.","Дорога в Самарканд с остановкой в керамической мастерской Гиждувана.","On to Samarkand, stopping at a Gijduvan ceramics workshop."],
+["Samarqand: Registon maydoni, Go'ri Amir, Bibixonim masjidi, Shohi Zinda.","Самарканд: площадь Регистан, Гур-Эмир, мечеть Биби-Ханым, Шахи-Зинда.","Samarkand: Registan Square, Gur-e-Amir, Bibi-Khanym mosque, Shah-i-Zinda."],
+["Konigildagi qog'oz ustaxonasi. Afrosiyob poyezdida Toshkentga qaytish.","Бумажная мастерская в Конигиле. Поезд «Афросиаб» в Ташкент.","The paper workshop in Konigil. Afrosiyob train back to Tashkent."]]},
+{id:"x_family",c:"x",i:"lake",t:["Oilaviy O'zbekiston: Toshkent, Chorvoq, Samarqand","Узбекистан для всей семьи: Ташкент, Чарвак, Самарканд","Uzbekistan for families: Tashkent, Charvak, Samarkand"],p:[
+["Toshkent: Mustaqillik maydoni, Toshkent metrosi bekatlari, Chorsu bozori.","Ташкент: площадь Мустакиллик, станции метро, базар Чорсу.","Tashkent: Independence Square, metro stations, Chorsu bazaar."],
+["Chorvoq suv ombori va Chimyon: suv bo'yida dam olish, Beldersoy kanat yo'li.","Чарвакское водохранилище и Чимган: отдых у воды, канатная дорога Бельдерсай.","Charvak reservoir and Chimgan: time by the water, Beldersay cable car."],
+["Afrosiyob poyezdida Samarqandga. Registon maydoni, Go'ri Amir.","Поезд «Афросиаб» в Самарканд. Площадь Регистан, Гур-Эмир.","Afrosiyob train to Samarkand. Registan Square, Gur-e-Amir."],
+["Konigildagi qog'oz ustaxonasi, Afrosiyob muzeyi, Siyob bozori.","Бумажная мастерская в Конигиле, музей Афросиаб, Сиабский базар.","The paper workshop in Konigil, Afrosiyab museum, Siab bazaar."],
+["Shohi Zinda. Poyezdda Toshkentga qaytish.","Шахи-Зинда. Поезд в Ташкент.","Shah-i-Zinda. Train back to Tashkent."]]},
+{id:"x_corp",c:"x",i:"city",t:["Korporativ guruhlar: Toshkent va Samarqand","Корпоративные группы: Ташкент и Самарканд","Corporate groups: Tashkent and Samarkand"],p:[
+["Toshkent: Hazrati Imom majmuasi, Chorsu bozori, osh tayyorlash bo'yicha mahorat darsi.","Ташкент: комплекс Хазрати Имам, базар Чорсу, мастер-класс по приготовлению плова.","Tashkent: Hazrati Imam complex, Chorsu bazaar, a plov cooking master class."],
+["Afrosiyob poyezdida Samarqandga. Registon maydoni, Go'ri Amir, Bibixonim masjidi.","Поезд «Афросиаб» в Самарканд. Площадь Регистан, Гур-Эмир, мечеть Биби-Ханым.","Afrosiyob train to Samarkand. Registan Square, Gur-e-Amir, Bibi-Khanym mosque."],
+["Shohi Zinda, Ulug'bek rasadxonasi. Poyezdda Toshkentga qaytish.","Шахи-Зинда, обсерватория Улугбека. Поезд в Ташкент.","Shah-i-Zinda, Ulugbek observatory. Train back to Tashkent."]]}
+];
+const SEG=[
+{id:"s1",img:"z_buxoro",t:["Musulmon sayyohlar uchun ziyorat","Зиёрат для мусульманских путешественников","Pilgrimage for Muslim travellers"],
+ w:["Malayziya, Indoneziya, Turkiya, Fors ko'rfazi davlatlari va Janubiy Osiyodan keluvchi mehmonlar.","Гости из Малайзии, Индонезии, Турции, стран Персидского залива и Южной Азии.","Guests from Malaysia, Indonesia, Turkey, the Gulf states and South Asia."],
+ c:[["Dastur namoz vaqtlariga moslab tuziladi","Программа составляется с учётом времени намаза","The program is planned around prayer times"],["Ziyoratgohlar tarixini biladigan gid","Гид, знающий историю святынь","A guide who knows the history of each shrine"],["Halol milliy taomlar","Халяльная национальная кухня","Halal national cuisine"]],
+ pk:["x_ziyorat","z_samarqand","z_buxoro","z_sam_bux"]},
+{id:"s2",img:"samarqand",t:["Qisqa shahar sayohatlari","Короткие поездки по городам","Short city breaks"],
+ w:["Rossiya, Qozog'iston va boshqa MDH davlatlaridan bir necha kunga keladigan mehmonlar.","Гости из России, Казахстана и других стран СНГ, приезжающие на несколько дней.","Guests from Russia, Kazakhstan and other CIS countries coming for a few days."],
+ c:[["Shaharlar orasida tezyurar Afrosiyob poyezdi","Между городами — скоростной поезд «Афросиаб»","Afrosiyob high-speed train between cities"],["2–3 kunda asosiy obidalar","Главные памятники за 2–3 дня","The main sights in 2–3 days"],["Toshkentdan boshlab butun yo'l bizda","Вся дорога из Ташкента — на нас","The whole trip from Tashkent is on us"]],
+ pk:["samarqand","buxoro","sam_bux"]},
+{id:"s3",img:"xorazm",t:["Buyuk Ipak yo'li: klassik tur","Великий шёлковый путь: классический тур","The Silk Road: classic tour"],
+ w:["Yevropa, AQSh, Yaponiya va Koreyadan O'zbekistonni birinchi marta to'liq ko'rmoqchi bo'lgan sayyohlar.","Путешественники из Европы, США, Японии и Кореи, которые хотят увидеть Узбекистан целиком.","Travellers from Europe, the USA, Japan and Korea who want to see all of Uzbekistan in one trip."],
+ c:[["Xiva, Buxoro va Samarqand bir safarda","Хива, Бухара и Самарканд в одной поездке","Khiva, Bukhara and Samarkand in one trip"],["Har bir shaharga to'liq kun","Каждому городу — полный день","A full day for each city"],["Hunarmandlar ustaxonalari","Мастерские ремесленников","Craft workshops"]],
+ pk:["x_classic","sam_bux_xiva","bux_xiva","xorazm"]},
+{id:"s4",img:"amirsoy",t:["Tog' va faol dam olish","Горы и активный отдых","Mountains and active holidays"],
+ w:["Chang'i, snoubord va tog' sayrini yaxshi ko'radigan mehmonlar.","Гости, которые любят лыжи, сноуборд и горные прогулки.","Guests who love skiing, snowboarding and mountain walks."],
+ c:[["Mavsumga mos dastur: qishda chang'i, yozda sayr","Программа по сезону: зимой лыжи, летом прогулки","Seasonal programs: skiing in winter, hiking in summer"],["Toshkentga yaqin tog'lar — bir kunda borib kelish","Горы рядом с Ташкентом — можно за один день","Mountains close to Tashkent — a day trip is enough"],["Zomin milliy bog'i","Национальный парк Заамин","Zaamin National Park"]],
+ pk:["amirsoy","chimyon","uch_maskan","jizzax"]},
+{id:"s5",img:"chorvoq",t:["Bolali oilalar uchun","Для семей с детьми","For families with children"],
+ w:["Farzandlari bilan keladigan, shoshilmasdan sayohat qilishni xohlovchi oilalar.","Семьи, которые путешествуют с детьми и не хотят спешить.","Families travelling with children who prefer an unhurried pace."],
+ c:[["Kuniga kam, lekin eng qiziq joylar","Меньше объектов в день, но самые интересные","Fewer sights a day, but the most interesting ones"],["Uzoq yo'l — qulay poyezdda","Дальние переезды — на удобном поезде","Long distances by comfortable train"],["Suv bo'yida va tog'da dam olish kuni","День отдыха у воды и в горах","A rest day by the water and in the mountains"]],
+ pk:["x_family","chorvoq","samarqand"]},
+{id:"s6",img:"buxoro",t:["Korporativ va guruh turlari","Корпоративные и групповые туры","Corporate and group tours"],
+ w:["Xorijiy kompaniyalar, konferensiya ishtirokchilari va katta guruhlar.","Иностранные компании, участники конференций и большие группы.","Foreign companies, conference delegates and large groups."],
+ c:[["Dastur kompaniya bilan oldindan kelishiladi","Программа согласуется с компанией заранее","The program is agreed with the company in advance"],["Guruh kattaligiga mos transport","Транспорт под размер группы","Transport sized to the group"],["Osh tayyorlash mahorat darsi","Мастер-класс по плову","A plov master class"]],
+ pk:["x_corp","sam_bux","uch_maskan"]}
+];
+const ART=[
+{id:"a1",img:"z_samarqand",t:["Ziyorat safarini qanday tashkil qilamiz","Как мы организуем зиёрат","How we organise a pilgrimage trip"],b:[
+["O'zbekiston — Imom al-Buxoriy, Imom Moturidiy va Bahouddin Naqshband kabi allomalar yurti. Ziyoratga kelgan mehmon uchun eng muhimi — xotirjamlik va odob.","Dasturni namoz vaqtlarini hisobga olib tuzamiz: har bir ziyoratgohda shoshilmasdan duo qilish va namoz o'qish uchun vaqt qoldiriladi. Gid har bir maqbaraning tarixini va ziyorat odobini tushuntirib boradi.","Tushlik halol milliy taomlar tayyorlanadigan oshxonalarda bo'ladi. Toshkentdan boshlab butun yo'l, gid, nonushta va tushlik narxga kiradi."],
+["Узбекистан — родина имама аль-Бухари, имама аль-Матуриди и Бахауддина Накшбанда. Для паломника главное — спокойствие и уважение к святым местам.","Программу мы составляем с учётом времени намаза: в каждой святыне остаётся время для молитвы и дуа без спешки. Гид рассказывает историю каждого мавзолея и правила посещения.","Обед — в заведениях с халяльной национальной кухней. Вся дорога из Ташкента, гид, завтрак и обед входят в стоимость."],
+["Uzbekistan is the homeland of Imam al-Bukhari, Imam al-Maturidi and Bahauddin Naqshband. For a pilgrim, what matters most is peace of mind and respect for the holy places.","We plan the program around prayer times, so every shrine leaves time for prayer and dua without rushing. Your guide explains the history of each mausoleum and the etiquette of the visit.","Lunch is served where halal national dishes are cooked. All travel from Tashkent, the guide, breakfast and lunch are included."]]},
+{id:"a2",img:"samarqand",t:["Samarqand va Buxoro 2–3 kunda: vaqtni qanday tejaymiz","Самарканд и Бухара за 2–3 дня: как мы экономим ваше время","Samarkand and Bukhara in 2–3 days: how we save your time"],b:[
+["Ko'p mehmonning ta'tili bir necha kungina bo'ladi. Shuning uchun qisqa turlarda yo'lda o'tadigan vaqtni kamaytiramiz.","Shaharlar orasida tezyurar Afrosiyob poyezdidan foydalanamiz: Toshkentdan Samarqandga taxminan 2 soat, Buxoroga 4 soatga yaqin yo'l.","Gid sizni kutib oladi, dastur bo'yicha olib yuradi va tushlikka mahalliy oshxonaga boshlaydi. Siz faqat sayohatdan zavqlanasiz."],
+["У многих гостей отпуск — всего несколько дней. Поэтому в коротких турах мы сокращаем время в дороге.","Между городами — скоростной поезд «Афросиаб»: из Ташкента до Самарканда около 2 часов, до Бухары — около 4.","Гид встречает вас, ведёт по программе и приводит на обед в местное заведение. Вам остаётся только наслаждаться поездкой."],
+["Many guests have only a few days of holiday, so on short tours we cut the time spent on the road.","We travel between cities on the high-speed Afrosiyob train: about 2 hours from Tashkent to Samarkand and about 4 to Bukhara.","Your guide meets you, leads you through the program and takes you to a local place for lunch. All you do is enjoy the trip."]]},
+{id:"a3",img:"xorazm",t:["Buyuk Ipak yo'li bo'ylab 7 kun: nega shoshilmaslik kerak","7 дней по Шёлковому пути: почему не стоит спешить","Seven days on the Silk Road: why not to rush"],b:[
+["Xiva, Buxoro va Samarqand — har biri o'ziga xos shahar. Ularni bir kunda yugurib ko'rib bo'lmaydi.","Klassik turimizda har bir shaharga kamida bir to'liq kun ajratamiz. Xivadan Buxoroga Qizilqum cho'li orqali o'tamiz, yo'lda G'ijduvon kulolchilik ustaxonasida to'xtaymiz.","Kulolchilik va qog'oz ustaxonalari — O'zbekistonni kitobdan emas, o'z ko'zingiz bilan tanish imkoni."],
+["Хива, Бухара и Самарканд — три совершенно разных города. Их не увидеть на бегу за один день.","В нашем классическом туре каждому городу отводится минимум один полный день. Из Хивы в Бухару мы едем через пустыню Кызылкум и останавливаемся в керамической мастерской Гиждувана.","Керамика и бумажная мастерская — возможность узнать Узбекистан не по книгам, а своими глазами."],
+["Khiva, Bukhara and Samarkand are three very different cities. You cannot see them in a hurry in one day.","Our classic tour gives each city at least one full day. We cross the Kyzylkum desert from Khiva to Bukhara and stop at a ceramics workshop in Gijduvan.","Ceramics and paper workshops let you get to know Uzbekistan with your own eyes, not from books."]]},
+{id:"a4",img:"amirsoy",t:["Toshkent yonidagi tog'lar: qachon va qayerga borish kerak","Горы рядом с Ташкентом: когда и куда ехать","The mountains near Tashkent: when and where to go"],b:[
+["Amirsoy, Chimyon va Chorvoq Toshkentga yaqin, shuning uchun ularga bir kunda borib kelish mumkin.","Qishda Amirsoyda chang'i va snoubord, yilning boshqa paytlarida kanat yo'li va tog' sayri. Yozda Chorvoq suv omborining bo'yida dam olinadi.","Har bir sayohatni mavsumga qarab tuzamiz va ob-havoni oldindan tekshiramiz. Kanat yo'li chiptasi narxga kirmaydi — buni oldindan aytamiz."],
+["Амирсой, Чимган и Чарвак находятся рядом с Ташкентом, поэтому туда можно съездить за один день.","Зимой в Амирсое — лыжи и сноуборд, в остальное время — канатная дорога и горные прогулки. Летом отдыхают на берегу Чарвакского водохранилища.","Каждую поездку мы планируем по сезону и заранее проверяем погоду. Билет на канатную дорогу в стоимость не входит — мы предупреждаем об этом заранее."],
+["Amirsoy, Chimgan and Charvak are close to Tashkent, so each can be done as a day trip.","Amirsoy has skiing and snowboarding in winter and the cable car and mountain walks the rest of the year. In summer people relax on the shore of the Charvak reservoir.","We plan every trip for the season and check the weather in advance. The cable car ticket is not included, and we tell you so beforehand."]]},
+{id:"a5",img:"chorvoq",t:["Bolalar bilan O'zbekiston: qulay sayohat sirlari","Узбекистан с детьми: как сделать поездку удобной","Uzbekistan with children: making the trip easy"],b:[
+["Bolalar bilan sayohatda asosiysi — ularni charchatmaslik. Shuning uchun oilaviy turda kuniga ko'p emas, eng qiziq joylarni tanlaymiz.","Uzoq yo'lni tez va qulay poyezdda bosamiz. Samarqanddagi Konigil qishlog'ida bolalar qadimiy usulda qog'oz qanday tayyorlanishini o'z ko'zi bilan ko'radi.","Bir kun tog'da va suv bo'yida dam olishga ajratiladi. Nonushta va tushlik har kuni narxga kiradi."],
+["В поездке с детьми главное — не утомить их. Поэтому в семейном туре мы выбираем меньше мест в день, но самые интересные.","Дальние переезды — на быстром и удобном поезде. В самаркандском Конигиле дети своими глазами увидят, как делают бумагу по старинной технологии.","Один день отведён отдыху в горах и у воды. Завтрак и обед каждый день входят в стоимость."],
+["With children the key is not to tire them out. So on the family tour we pick fewer places a day, but the most interesting ones.","Long distances are covered by fast, comfortable train. In Konigil near Samarkand children see how paper is made the old way.","One day is set aside for the mountains and the water. Breakfast and lunch are included every day."]]},
+{id:"a6",img:"buxoro",t:["Kompaniyalar uchun guruh turi: nimalarga e'tibor beramiz","Групповой тур для компании: на что мы обращаем внимание","Group tours for companies: what we pay attention to"],b:[
+["Katta guruh bilan sayohatda hamma narsa vaqtida bo'lishi kerak: transport, gid, ovqat.","Dasturni kompaniya bilan oldindan kelishamiz va guruh kattaligiga mos transport tanlaymiz. Toshkentda guruh osh tayyorlash mahorat darsida qatnashishi mumkin.","Samarqandga Afrosiyob poyezdida boramiz, Registon va Shohi Zindani ko'ramiz. Barcha tafsilotlarni Telegram orqali bir joyda hal qilamiz."],
+["В поездке с большой группой всё должно быть вовремя: транспорт, гид, питание.","Программу мы согласуем с компанией заранее и подбираем транспорт под размер группы. В Ташкенте группа может поучаствовать в мастер-классе по приготовлению плова.","В Самарканд едем на поезде «Афросиаб», смотрим Регистан и Шахи-Зинда. Все детали решаем в одном месте — в Telegram."],
+["With a large group everything has to run on time: transport, guide, meals.","We agree the program with the company in advance and choose transport to fit the group. In Tashkent the group can join a plov cooking master class.","We go to Samarkand on the Afrosiyob train and see Registan and Shah-i-Zinda. Every detail is handled in one place, on Telegram."]]}
+];
+const FD=[
+{img:"t_samosh",t:["Samarqand zig'ir oshi","Самаркандский плов на льняном масле","Samarkand plov on linseed oil"],d:["Zig'ir yog'ida pishiriladigan Samarqand oshi. Uni tatib ko'rish uchun Samarqandga ataylab keladigan sayyohlar ham bor.","Самаркандский плов, приготовленный на льняном (зигир) масле. Ради него туристы специально приезжают в Самарканд.","Samarkand plov cooked on linseed (zig'ir) oil. Some travellers come to Samarkand just to taste it."]},
+{img:"t_buxosh",t:["Buxoro oshi — sofi osh","Бухарский плов — оши софи","Bukhara plov — oshi sofi"],d:["Buxoroning mashhur sofi oshi an'anaviy ravishda to'ylarda tayyorlanadi. U geografik ko'rsatkich sifatida davlat ro'yxatidan o'tkazilgan.","Знаменитый бухарский оши софи традиционно готовят на свадьбах. Он зарегистрирован как географическое указание.","Bukhara's famous oshi sofi is traditionally cooked for weddings. It is registered as a geographical indication."]},
+{img:"t_toyosh",t:["To'y oshi","Свадебный плов","Wedding plov"],d:["To'ylarda erkaklar katta qozonlarda tayyorlaydi va butun mahalla hamda mehmonlarga tortadi. Ustiga qazi, pay go'shti va bedana tuxumi qo'shib tortiladi. Palov madaniyati UNESCO nomoddiy meros ro'yxatiga kiritilgan.","На свадьбах мужчины готовят его в огромных казанах для всей махалли и гостей. Подаётся с казы, мясом пай и перепелиными яйцами. Культура плова внесена в список нематериального наследия ЮНЕСКО.","At weddings men cook it in huge cauldrons for the whole neighbourhood and the guests. It is served topped with qazi (horse sausage), pay beef and quail eggs. Plov culture is on UNESCO's intangible heritage list."]},
+{img:"t_osh",t:["Toshkent oshi","Ташкентский плов","Tashkent plov"],d:["Guruch, sabzi, go'sht va ziravorlardan qozonda tayyorlanadi. Poytaxtdagi osh markazlarida tushlikka qazi, pay go'shti va bedana tuxumi bilan tortiladi.","Готовится в казане из риса, моркови, мяса и специй. В столичных центрах плова его подают на обед с казы, мясом пай и перепелиными яйцами.","Cooked in a cauldron from rice, carrots, meat and spices, and served at lunchtime in the capital's plov centres with qazi (horse sausage), pay beef and quail eggs."]},
+{img:"t_jizzax",t:["Jizzax somsasi","Джизакская самса","Jizzakh somsa"],d:["Toshkentdan Samarqandga ketayotganlar Jizzaxda to'xtab, shu somsani yeb ketadi. Kattaligi, go'sht va dumba yog'ining mo'lligi bilan ajralib turadi.","Едущие из Ташкента в Самарканд останавливаются в Джизаке ради этой самсы. Она отличается размером и обилием мяса и курдючного жира.","People driving from Tashkent to Samarkand stop in Jizzakh for this somsa. It stands out for its size and generous meat and tail fat."]},
+{img:"t_chorsu",t:["Chorsu somsasi","Самса с Чорсу","Chorsu bazaar somsa"],d:["Toshkentning Chorsu bozorida tandirdan endi uzilgan issiq somsa. Qatlamli xamir, ichida mol go'shti, piyoz va dumba.","Горячая самса прямо из тандыра на ташкентском базаре Чорсу. Слоёное тесто, внутри говядина, лук и курдюк.","Hot somsa straight from the tandoor at Tashkent's Chorsu bazaar. Flaky dough filled with beef, onion and tail fat."]},
+{img:"t_samnon",t:["Samarqand noni","Самаркандская лепёшка","Samarkand bread"],d:["Tandirda yopiladi va geografik ko'rsatkich sifatida ro'yxatga olingan. Samarqanddan sovg'a qilib olib ketiladi.","Выпекается в тандыре и зарегистрирована как географическое указание. Её везут из Самарканда в подарок.","Baked in a tandoor and registered as a geographical indication. People take it home from Samarkand as a gift."]},
+{img:"t_shashlik",t:["Go'sht shashlik","Шашлык из мяса","Meat shashlik"],d:["Sixga tizilib, ko'mir olovida pishirilgan go'sht. Buxorodagi G'ijduvon shashligi geografik ko'rsatkich sifatida ro'yxatga olingan.","Мясо на шампурах, приготовленное на углях. Гиждуванский шашлык из Бухарской области зарегистрирован как географическое указание.","Meat grilled on skewers over charcoal. Gijduvan shashlik from the Bukhara region is a registered geographical indication."]},
+{img:"t_jigar",t:["Jigar kabob","Шашлык из печени (жигар)","Liver kebab (jigar)"],d:["Jigar va dumba yog'i navbatma-navbat sixga tiziladi va ko'mirda pishiriladi.","Печень и курдючный жир нанизывают на шампур поочерёдно и жарят на углях.","Liver and tail fat are threaded on skewers in turn and grilled over charcoal."]},
+{img:"t_tandir",t:["Tandir kabob","Тандыр-кабоб","Tandir kabob"],d:["Qo'y go'shti butun bo'laklarda tandirda soatlab dimlanadi, yumshoq va xushbo'y bo'ladi.","Баранина целыми кусками часами томится в тандыре и становится мягкой и ароматной.","Whole pieces of lamb slow-cook for hours in a tandoor until tender and fragrant."]},
+{img:"t_manti",t:["Manti","Манты","Manti"],d:["Bug'da pishiriladigan yirik chuchvara: ichiga go'sht va piyoz, ba'zan qovoq solinadi.","Крупные пельмени на пару с начинкой из мяса и лука, иногда из тыквы.","Large steamed dumplings filled with meat and onion, sometimes with pumpkin."]},
+{img:"t_lagmon",t:["Lag'mon","Лагман","Lagman"],d:["Qo'lda cho'zilgan ugra, ustiga go'sht va sabzavotli qayla quyiladi.","Тянутая вручную лапша с подливой из мяса и овощей.","Hand-pulled noodles topped with a meat and vegetable sauce."]},
+{img:"t_shivit",t:["Shivit oshi","Шивит оши","Shivit oshi"],d:["Xorazm taomi: shivit qo'shilgan yashil ugra, ustiga go'sht va sabzavotli qayla hamda qatiq.","Блюдо Хорезма: зелёная лапша с укропом, мясная подлива с овощами и кислое молоко.","A Khorezm dish: green dill noodles with a meat and vegetable sauce and yoghurt."]}
+];
+const TRN=[
+{img:"tr_poyezd",t:["Afrosiyob tezyurar poyezdi","Скоростной поезд «Афросиаб»","Afrosiyob high-speed train"],d:["Shaharlar orasida eng tez va qulay yo'l: Toshkentdan Samarqandga taxminan 2 soat, Buxoroga 4 soatga yaqin.","Самый быстрый и удобный путь между городами: из Ташкента до Самарканда около 2 часов, до Бухары — около 4.","The fastest, most comfortable way between cities: about 2 hours from Tashkent to Samarkand and about 4 to Bukhara."]},
+{img:"tr_samolyot",t:["Ichki aviareyslar","Внутренние авиарейсы","Domestic flights"],d:["Xiva uzoqda joylashgan, shuning uchun Toshkentdan Urganchgacha samolyotda uchamiz.","Хива далеко, поэтому из Ташкента до Ургенча летим самолётом.","Khiva is far away, so we fly from Tashkent to Urgench."]},
+{img:"tr_minivan",t:["Mikroavtobus","Микроавтобус","Minibus"],d:["Guruhlar uchun: shahar ekskursiyalari, tog'larga va Chorvoqqa sayohat.","Для групп: экскурсии по городу, поездки в горы и на Чарвак.","For groups: city tours and trips to the mountains and Charvak."]},
+{img:"tr_zeekr",t:["Zeekr 9X — 6 o'rinli SUV","Zeekr 9X — 6-местный SUV","Zeekr 9X — 6-seat SUV"],d:["Kichik guruh va oilalar uchun premium avtomobil: uch qatorda 6 o'rin, havo osmasi. Tog'larga va shaharlar orasidagi uzoq yo'lga qulay.","Премиальный автомобиль для небольших групп и семей: 6 мест в три ряда, пневмоподвеска. Удобен для поездок в горы и между городами.","A premium car for small groups and families: 6 seats in three rows and air suspension. Comfortable for the mountains and long drives between cities."]}
+];
+const IC={
+beach:'<path d="M4 26c4-2 7 2 11 0s7-2 11 0 4 1 5 0v4H4z" fill="var(--tq)"/><path d="M16 24c0-7 1-12 4-16" stroke="var(--lap)" stroke-width="2.4" fill="none"/><path d="M20 8c-5-2-9 0-11 3 4-1 7 0 11-3zM20 8c4-3 8-2 10 1-4-1-7-1-10-1z" fill="var(--tq)"/><circle cx="8" cy="7" r="3" fill="var(--sun)"/>',
+dome:'<path d="M6 28h22v-9H6z" fill="var(--tq)"/><path d="M9 19c0-6 4-10 8-11 4 1 8 5 8 11z" fill="var(--lap)"/><path d="M17 8V4" stroke="var(--sun)" stroke-width="2"/>',
+minar:'<path d="M13 28V10h8v18z" fill="var(--tq)"/><path d="M12 10h10l-2-4h-6z" fill="var(--lap)"/><path d="M13 15h8M13 21h8" stroke="var(--sun)" stroke-width="2"/>',
+fort:'<path d="M5 28V14h4v3h4v-3h4v3h4v-3h4v3h4V14h-0v14z" fill="var(--tq)"/><path d="M14 28v-6a3 3 0 0 1 6 0v6z" fill="var(--sun)"/>',
+stupa:'<path d="M5 28h24v-4H5z" fill="var(--tq)"/><path d="M8 24a9 9 0 0 1 18 0z" fill="var(--lap)"/><path d="M17 15V8" stroke="var(--sun)" stroke-width="2"/>',
+city:'<path d="M5 28V16h6v12zM13 28V9h8v19zM23 28V13h6v15z" fill="var(--tq)"/><path d="M15 13h4M15 18h4M15 23h4" stroke="var(--sun)" stroke-width="2"/>',
+moon:'<path d="M21 6a11 11 0 1 0 8 15 9 9 0 1 1-8-15z" fill="var(--tq)"/><circle cx="24" cy="12" r="2" fill="var(--sun)"/>',
+mount:'<path d="M3 28l10-16 6 8 4-5 8 13z" fill="var(--tq)"/><path d="M13 12l3 5-3-1-3 1z" fill="#fff"/><circle cx="25" cy="8" r="3" fill="var(--sun)"/>',
+lake:'<path d="M3 20l8-10 6 6 5-4 9 8z" fill="var(--tq)"/><path d="M3 24c4-2 6 2 10 0s6-2 10 0 6 2 8 0" stroke="var(--lap)" stroke-width="2.5" fill="none"/>'
+};
+const LI={uz:0,ru:1,en:2};
+let L="uz";
+try{L=localStorage.getItem("avl")||new URLSearchParams(location.search).get("lang")||"uz"}catch(e){}
+if(!T[L])L="uz";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const price=id=>NARX[id]?`<span class="v"><small>${esc(T[L].from)}</small> ${esc(NARX[id])} <small>${esc(T[L].dan)}</small></span>`:`<span class="v q">${esc(T[L].price)}</span>`;
+const ALL=P.concat(A,XP);const IMG={x_ziyorat:"z_buxoro",x_classic:"xorazm",x_family:"chorvoq",x_corp:"samarqand",sam_bux:"samarqand",bux_xiva:"xorazm",sam_bux_xiva:"buxoro",z_sam_bux:"z_buxoro",uch_maskan:"chorvoq"};const nl=n=>n+" "+T[L].night;const dl=n=>n+" "+(n===1?T[L].day:T[L].days);
+function render(){
+  const t=T[L],k=LI[L];
+  document.documentElement.lang=L;
+  document.querySelectorAll("[data-t]").forEach(e=>{const v=t[e.dataset.t];if(typeof v==="string")e.textContent=v});
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
+  document.getElementById("stV").textContent=P.filter(p=>p.c==="v").length;document.getElementById("stU").textContent=P.length;document.getElementById("stA").textContent=A.length;
+  document.getElementById("sg").innerHTML=SEG.map(g=>`<article class="sgc"><figure class="ci"><img src="img/${g.img}.jpg" width="400" height="267" alt=""></figure><div class="sgb"><h3>${esc(g.t[k])}</h3><p class="wh">${esc(g.w[k])}</p><ul>${g.c.map(c=>`<li>${esc(c[k])}</li>`).join("")}</ul><div class="pkl"><b>${esc(t.pkT)}</b><div class="chips">${g.pk.map(id=>{const p=ALL.find(x=>x.id===id);return p?`<button class="chip" data-o="${id}">${esc(p.t[k])} · ${esc(p.n?nl(p.n):dl(p.p.length))}</button>`:""}).join("")}</div></div></div></article>`).join("");
+  const fc=x=>`<article class="fc"><img src="img/${x.img}.jpg" width="400" height="267" alt=""><div><h3>${esc(x.t[k])}</h3><p>${esc(x.d[k])}</p></div></article>`;
+  document.getElementById("fg").innerHTML=FD.map(fc).join("");document.getElementById("tg").innerHTML=TRN.map(fc).join("");
+  document.getElementById("hg").innerHTML=HOT.map(c=>`<article class="hc"><img src="img/${c.img}.jpg" width="400" height="267" alt=""><div class="hcb"><h3>${esc(c.t[k])}</h3><ul>${c.h.map(h=>`<li><a href="https://www.booking.com/hotel/uz/${h[3]}.html" target="_blank" rel="noopener"><span class="hn">${esc(h[0])}</span><span class="hs">${"★".repeat(h[1])}</span><span class="hr">${h[2]}</span></a></li>`).join("")}</ul><a class="btn o" href="${TG}" target="_blank" rel="noopener">${esc(t.hotB)}</a></div></article>`).join("");
+  document.getElementById("hm").innerHTML=HOTM.map(c=>`<article class="hm"><img src="img/${c.img}.jpg" width="400" height="267" alt=""><div class="hcb"><h3>${esc(c.t[k])}</h3><p>${esc(c.d[k])}</p><a class="btn o" href="${TG}" target="_blank" rel="noopener">${esc(t.hotB)}</a></div></article>`).join("");
+  document.getElementById("ag").innerHTML=ART.map(a=>`<article class="ac"><img src="img/${a.img}.jpg" width="400" height="267" alt=""><div class="acb"><h3>${esc(a.t[k])}</h3><p>${esc(a.b[k][0])}</p><button class="btn o" data-a="${a.id}">${esc(t.read)}</button></div></article>`).join("");
+  document.querySelectorAll(".grid").forEach(g=>{const n=ALL.filter(p=>p.c===g.dataset.cat).length;g.style.setProperty("--c",n%4===0?4:n%3===0?3:Math.min(n,4));
+    g.innerHTML=ALL.filter(p=>p.c===g.dataset.cat).map(p=>`<article class="card">
+      <figure class="ci"><img src="img/${IMG[p.id]||p.id}.jpg" width="400" height="267" alt=""><span class="dch">${esc(p.n?nl(p.n):dl(p.p.length))}</span></figure>
+      <div class="cb"><h3>${esc(p.t[k])}</h3><p class="d">${esc(p.n?p.h[k]:p.p[0][k])}</p>
+      <div class="pr">${price(p.id)}<button class="btn o" data-o="${p.id}">${esc(t.more)}</button></div></div></article>`).join("");
+  });
+}
+const ov=document.getElementById("ov");
+let last=null;
+function open(id){
+  const p=ALL.find(x=>x.id===id);if(!p)return;const t=T[L],k=LI[L];
+  document.getElementById("mt").textContent=p.t[k];document.getElementById("mim").src="img/"+(IMG[p.id]||p.id)+".jpg";
+  const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join("");
+  if(p.n){
+    document.getElementById("mm").innerHTML=`<span class="days">${esc(nl(p.n))}</span><span class="days">${esc(t.start)}</span><span class="days">${esc(t.season)}: ${esc(p.sea[k])}</span>`;
+    document.getElementById("mp").innerHTML=`<div class="day"><b>${esc(t.see2)}</b><p>${esc(p.h[k])}<br><small style="color:var(--mute)">${esc(t.exNote)}</small></p></div><div class="day"><b>${esc(t.meal)}</b><p>${esc(p.m[k])}</p></div>`;
+    document.getElementById("mi").innerHTML=li(p.o?[t.oRoad,t.oTr2,t.oHot,t.meal+": "+p.m[k],t.oIns]:[t.oFly,t.oTr,t.oHot,t.meal+": "+p.m[k],t.oIns]);
+  }else{
+  document.getElementById("mm").innerHTML=`<span class="days">${esc(dl(p.p.length))}</span><span class="days">${esc(t.start)}</span>`;
+  document.getElementById("mp").innerHTML=p.p.map((d,i)=>`<div class="day"><b>${esc(t.dayN(i+1))}</b><p>${esc(d[k])}</p></div>`).join("");
+  document.getElementById("mi").innerHTML=li([t.i1,t.i2,t.i3,t.i4])+(/amirsoy|chimyon|uch_maskan|x_family/.test(p.id)?`<li style="list-style:none;margin-left:-20px;color:var(--mute)">${esc(t.cab)}</li>`:"");
+  }
+  document.getElementById("mv").innerHTML=price(p.id);
+  document.getElementById("mb").href=TG+"?text="+encodeURIComponent(t.msg+p.t[k]);
+  ov.classList.add("on");document.getElementById("x").focus();
+}
+function openA(id){const a=ART.find(x=>x.id===id);if(!a)return;const k=LI[L];
+  document.getElementById("mt").textContent=a.t[k];document.getElementById("mim").src="img/"+a.img+".jpg";
+  document.getElementById("mm").innerHTML="";document.getElementById("mp").innerHTML=`<div class="artx">${a.b[k].map(x=>`<p>${esc(x)}</p>`).join("")}</div>`;
+  ov.classList.add("on","art");document.getElementById("x").focus();}
+function close(){ov.classList.remove("art");ov.classList.remove("on");last&&last.focus()}
+document.addEventListener("click",e=>{
+  const o=e.target.closest("[data-o]");if(o){last=o;ov.classList.remove("art");open(o.dataset.o);return}
+  const ar=e.target.closest("[data-a]");if(ar){last=ar;openA(ar.dataset.a);return}
+  const b=e.target.closest(".lang button");if(b){L=b.dataset.l;try{localStorage.setItem("avl",L)}catch(x){}render();return}
+  if(e.target===ov||e.target.id==="x")close();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&ov.classList.contains("on"))close()});
+render();
+}
+</script>
+</body>
+</html>
