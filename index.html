@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AVIORATOUR</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
@@ -67,11 +68,15 @@ nav a:hover{background:var(--soft)}
 .lang button[aria-pressed=true]{background:var(--tq);color:#fff}
 @media(max-width:760px){header .w{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:6px;row-gap:4px}nav{order:3;width:100%;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:4px}nav a{padding:8px 6px;font-size:14px;text-align:center;background:var(--soft)}}
 @media(max-width:520px){.hdr-tg{display:none}}
+.logo img{height:44px;width:auto;display:block}.lw{color:#18337d!important;letter-spacing:.06em}.lw b{color:#b8862b!important}
+@media(max-width:760px){.logo img{height:32px}.lw{font-size:16px;letter-spacing:.02em}}
+@media(max-width:370px){.logo img{height:26px}.lw{font-size:14px}.logo{gap:6px}}
+footer .flogo{height:86px;width:auto;display:block;margin-right:8px}
 </style>
 <header><div class="w">
   <a class="logo" href="#top" aria-label="AVIORATOUR">
-    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="var(--tq)"/><path d="M8 22c3-1 6-1 9-1s6 0 9 1v2H8z" fill="#fff"/><path d="M11 21c0-4 3-8 6-9 3 1 6 5 6 9z" fill="#fff"/><path d="M17 12V8" stroke="#fff" stroke-width="1.6"/><path d="M6 12l12-3 9-3-2 3-9 3z" fill="var(--sun)"/></svg>
-    <span>AVIORA<b>TOUR</b></span>
+    <img src="img/logo_mark.png" width="62" height="44" alt="">
+    <span class="lw">AVIORA<b>TOUR</b></span>
   </a>
   <nav><a href="#maqola" data-t="nArt"></a><a href="#taom" data-t="nFood"></a><a href="#transport" data-t="nTr"></a><a href="#mehmonxona" data-t="nHot"></a></nav>
   <div class="lang" role="group" aria-label="Til / Язык / Language">
@@ -351,7 +356,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <a href="https://t.me/Avioratour" target="_blank" rel="noopener"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#2aa3dd"/><path d="M10 19l19-8-3 18-6-4-3 3 0-5 8-7-10 6z" fill="#fff"/></svg><span><small>Telegram</small><strong>@Avioratour</strong></span></a>
   </div>
 </div></section>
-<footer><div class="w"><span>© AVIORATOUR</span><span data-t="foot"></span><small data-t="cred" style="flex-basis:100%;font-size:12px"></small></div></footer>
+<footer><div class="w"><img class="flogo" src="img/logo_full.png" width="102" height="86" alt="Aviora Tour"><span>© AVIORATOUR</span><span data-t="foot"></span><small data-t="cred" style="flex-basis:100%;font-size:12px"></small></div></footer>
 
 <style>
 .ov{position:fixed;inset:0;background:rgba(8,22,27,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
