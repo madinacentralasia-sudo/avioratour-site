@@ -252,7 +252,7 @@ footer .flogo{height:86px;width:auto;display:block;margin-right:8px}
 @media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
 </style><style>
 .fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .fc{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--sh)}
 .fc img{width:100%;height:auto;display:block}
 .fc div{padding:16px 20px 20px}
@@ -260,6 +260,7 @@ footer .flogo{height:86px;width:auto;display:block;margin-right:8px}
 .fc p{margin:0;color:var(--mute);font-size:14.5px}
 @media(max-width:960px){.fg,.tg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.fg,.tg{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:561px) and (max-width:960px){.tg{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
 </style><style>
 .hg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .hc,.hm{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column}
@@ -740,7 +741,6 @@ const TRN=[
 {img:"tr_poyezd",t:["Afrosiyob tezyurar poyezdi","Скоростной поезд «Афросиаб»","Afrosiyob high-speed train"],d:["Shaharlar orasida eng tez va qulay yo'l: Toshkentdan Samarqandga taxminan 2 soat, Buxoroga 4 soatga yaqin.","Самый быстрый и удобный путь между городами: из Ташкента до Самарканда около 2 часов, до Бухары — около 4.","The fastest, most comfortable way between cities: about 2 hours from Tashkent to Samarkand and about 4 to Bukhara."]},
 {img:"tr_samolyot",t:["Ichki aviareyslar","Внутренние авиарейсы","Domestic flights"],d:["Xiva uzoqda joylashgan, shuning uchun Toshkentdan Urganchgacha samolyotda uchamiz.","Хива далеко, поэтому из Ташкента до Ургенча летим самолётом.","Khiva is far away, so we fly from Tashkent to Urgench."]},
 {img:"tr_minivan",t:["Mikroavtobus","Микроавтобус","Minibus"],d:["Guruhlar uchun: shahar ekskursiyalari, tog'larga va Chorvoqqa sayohat.","Для групп: экскурсии по городу, поездки в горы и на Чарвак.","For groups: city tours and trips to the mountains and Charvak."]},
-{img:"tr_zeekr",t:["Zeekr 9X — 6 o'rinli SUV","Zeekr 9X — 6-местный SUV","Zeekr 9X — 6-seat SUV"],d:["Kichik guruh va oilalar uchun premium avtomobil: uch qatorda 6 o'rin, havo osmasi. Tog'larga va shaharlar orasidagi uzoq yo'lga qulay.","Премиальный автомобиль для небольших групп и семей: 6 мест в три ряда, пневмоподвеска. Удобен для поездок в горы и между городами.","A premium car for small groups and families: 6 seats in three rows and air suspension. Comfortable for the mountains and long drives between cities."]}
 ];
 const IC={
 beach:'<path d="M4 26c4-2 7 2 11 0s7-2 11 0 4 1 5 0v4H4z" fill="var(--tq)"/><path d="M16 24c0-7 1-12 4-16" stroke="var(--lap)" stroke-width="2.4" fill="none"/><path d="M20 8c-5-2-9 0-11 3 4-1 7 0 11-3zM20 8c4-3 8-2 10 1-4-1-7-1-10-1z" fill="var(--tq)"/><circle cx="8" cy="7" r="3" fill="var(--sun)"/>',
