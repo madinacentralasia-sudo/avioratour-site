@@ -448,6 +448,7 @@ body.in-uz nav a.nuz{background:var(--soft)}
 .box ul{margin:0;padding-inline-start:20px}
 .mf{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
 .mf .v{font-weight:700;font-size:18px}
+.card .sea{margin:0;font-size:13.5px;line-height:1.45;color:var(--ink);position:relative;padding-left:15px}.card .sea::before{content:"";position:absolute;left:0;top:.45em;width:8px;height:8px;border-radius:50%;background:var(--sun)}.card .sea b{font-weight:700;color:var(--tq)}
 </style>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt">
   <div class="md">
@@ -686,6 +687,7 @@ const XP=[
 ["Afrosiyob poyezdida Samarqandga. Registon maydoni, Go'ri Amir, Bibixonim masjidi.","Поезд «Афросиаб» в Самарканд. Площадь Регистан, Гур-Эмир, мечеть Биби-Ханым.","Afrosiyob train to Samarkand. Registan Square, Gur-e-Amir, Bibi-Khanym mosque."],
 ["Shohi Zinda, Ulug'bek rasadxonasi. Poyezdda Toshkentga qaytish.","Шахи-Зинда, обсерватория Улугбека. Поезд в Ташкент.","Shah-i-Zinda, Ulugbek observatory. Train back to Tashkent."]]}
 ];
+const SEA={"samarqand": ["Aprel–iyun, sentabr–noyabr", "Апрель–июнь, сентябрь–ноябрь", "April–June, September–November"], "sam_bux": ["Aprel–iyun, sentabr–noyabr", "Апрель–июнь, сентябрь–ноябрь", "April–June, September–November"], "z_samarqand": ["Aprel–iyun, sentabr–noyabr", "Апрель–июнь, сентябрь–ноябрь", "April–June, September–November"], "z_buxoro": ["Aprel–may, sentabr–oktabr (yozda juda issiq)", "Апрель–май, сентябрь–октябрь (летом очень жарко)", "April–May, September–October (very hot in summer)"], "z_sam_bux": ["Aprel–iyun, sentabr–noyabr", "Апрель–июнь, сентябрь–ноябрь", "April–June, September–November"], "x_ziyorat": ["Aprel–iyun, sentabr–noyabr", "Апрель–июнь, сентябрь–ноябрь", "April–June, September–November"], "x_corp": ["Aprel–iyun, sentabr–noyabr", "Апрель–июнь, сентябрь–ноябрь", "April–June, September–November"], "buxoro": ["Aprel–may, sentabr–oktabr (yozda juda issiq)", "Апрель–май, сентябрь–октябрь (летом очень жарко)", "April–May, September–October (very hot in summer)"], "xorazm": ["Aprel–may, sentabr–oktabr (yozda juda issiq)", "Апрель–май, сентябрь–октябрь (летом очень жарко)", "April–May, September–October (very hot in summer)"], "bux_xiva": ["Aprel–may, sentabr–oktabr (yozda juda issiq)", "Апрель–май, сентябрь–октябрь (летом очень жарко)", "April–May, September–October (very hot in summer)"], "sam_bux_xiva": ["Aprel–may, sentabr–oktabr (yozda juda issiq)", "Апрель–май, сентябрь–октябрь (летом очень жарко)", "April–May, September–October (very hot in summer)"], "x_classic": ["Aprel–may, sentabr–oktabr (yozda juda issiq)", "Апрель–май, сентябрь–октябрь (летом очень жарко)", "April–May, September–October (very hot in summer)"], "jizzax": ["May–oktabr", "Май–октябрь", "May–October"], "amirsoy": ["Dekabr–mart (chang'i), iyun–sentabr (tog' sayri)", "Декабрь–март (лыжи), июнь–сентябрь (горные прогулки)", "December–March (skiing), June–September (mountain walks)"], "chimyon": ["Dekabr–mart (chang'i), may–sentabr (tog' sayri)", "Декабрь–март (лыжи), май–сентябрь (горные прогулки)", "December–March (skiing), May–September (mountain walks)"], "chorvoq": ["Iyun–sentabr (suvda cho'milish mavsumi)", "Июнь–сентябрь (купальный сезон)", "June–September (swimming season)"], "uch_maskan": ["Iyun–sentabr", "Июнь–сентябрь", "June–September"], "x_family": ["May–iyun, sentabr", "Май–июнь, сентябрь", "May–June, September"]};P.concat(XP).forEach(p=>{if(SEA[p.id])p.sea=SEA[p.id]});
 const SEG=[
 {id:"s1",img:"z_buxoro",t:["Musulmon sayyohlar uchun ziyorat","Зиёрат для мусульманских путешественников","Pilgrimage for Muslim travellers"],
  w:["Malayziya, Indoneziya, Turkiya, Fors ko'rfazi davlatlari va Janubiy Osiyodan keluvchi mehmonlar.","Гости из Малайзии, Индонезии, Турции, стран Персидского залива и Южной Азии.","Guests from Malaysia, Indonesia, Turkey, the Gulf states and South Asia."],
@@ -791,7 +793,7 @@ function render(){
   document.querySelectorAll(".grid").forEach(g=>{const n=ALL.filter(p=>p.c===g.dataset.cat).length;g.style.setProperty("--c",n%4===0?4:n%3===0?3:Math.min(n,4));
     g.innerHTML=ALL.filter(p=>p.c===g.dataset.cat).map(p=>`<article class="card">
       <figure class="ci"><img src="img/${IMG[p.id]||p.id}.jpg" width="400" height="267" alt=""><span class="dch">${esc(p.n?nl(p.n):dl(p.p.length))}</span></figure>
-      <div class="cb"><h3>${esc(p.t[k])}</h3><p class="d">${esc(p.n?p.h[k]:p.p[0][k])}</p>
+      <div class="cb"><h3>${esc(p.t[k])}</h3>${p.sea?`<p class="sea"><b>${esc(t.season)}:</b> ${esc(p.sea[k])}</p>`:""}<p class="d">${esc(p.n?p.h[k]:p.p[0][k])}</p>
       <div class="pr">${price(p.id)}<button class="btn o" data-o="${p.id}">${esc(t.more)}</button></div></div></article>`).join("");
   });
 }
@@ -806,7 +808,7 @@ function open(id){
     document.getElementById("mp").innerHTML=`<div class="day"><b>${esc(t.see2)}</b><p>${esc(p.h[k])}<br><small style="color:var(--mute)">${esc(t.exNote)}</small></p></div><div class="day"><b>${esc(t.meal)}</b><p>${esc(p.m[k])}</p></div>`;
     document.getElementById("mi").innerHTML=li(p.o?[t.oRoad,t.oTr2,t.oHot,t.meal+": "+p.m[k],t.oIns]:[t.oFly,t.oTr,t.oHot,t.meal+": "+p.m[k],t.oIns])+`<li style="list-style:none;margin-left:-20px;color:var(--mute)">${esc(t.visa)}</li>`;
   }else{
-  document.getElementById("mm").innerHTML=`<span class="days">${esc(dl(p.p.length))}</span><span class="days">${esc(t.start)}</span>`;
+  document.getElementById("mm").innerHTML=`<span class="days">${esc(dl(p.p.length))}</span><span class="days">${esc(t.start)}</span>`+(p.sea?`<span class="days">${esc(t.season)}: ${esc(p.sea[LI[L]])}</span>`:"");
   document.getElementById("mp").innerHTML=p.p.map((d,i)=>`<div class="day"><b>${esc(t.dayN(i+1))}</b><p>${esc(d[k])}</p></div>`).join("");
   document.getElementById("mi").innerHTML=li([t.i1,t.i2,t.i3,t.i4])+(/amirsoy|chimyon|uch_maskan|x_family/.test(p.id)?`<li style="list-style:none;margin-left:-20px;color:var(--mute)">${esc(t.cab)}</li>`:"");
   }
